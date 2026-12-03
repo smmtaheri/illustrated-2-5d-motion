@@ -24,6 +24,7 @@ tracked resources. `projects/` is an ignored local option. Preserve supplied aud
 and earlier approved outputs; record revisions rather than overwriting them.
 
 Read [art direction](references/art-direction.md) before composing a new story.
+For close explanatory views of particles, follow the [material and motion checks](references/art-direction.md#keep-close-particle-views-readable) and use the project's registered asset family.
 Prepare a small project style sheet: reference roles, palette roles, exact fonts,
 material/detail level, light, type emphasis, motion/transition rhythm and any brand
 ending. Separate fixed identity choices from adjustable composition and

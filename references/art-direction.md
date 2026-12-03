@@ -82,6 +82,30 @@ Keep the source and result legible. If using graphs, preserve comparable axes
 and units, distinguish measured values from schematic trends and reveal each
 comparison on the phrase it explains.
 
+## Keep close particle views readable
+
+Choose the material cues before arranging the field. For a liquid droplet, keep
+a filled body, restrained reflections and a stable light direction. A ring of
+specular light around an empty-looking body can read as a soap bubble. For a
+solid, show its distinctive structure where the subject calls for it. Preserve
+the role, anchors and depth cues of the larger environment when cutting closer.
+
+For formation, contact or disappearance, choose the important particle and
+give the viewer a clear initial state, a visible transition and a readable
+result. Reuse its editable layers for stills and motion. In a bounded preview,
+check both sides of any cut and compare the result at intended viewing size
+with a project reference used for that role. Hide optional headings on one
+pass to see whether the action carries the explanation. Check timing with the
+current narration and record any playback or listening still to be reviewed.
+
+When revising a scene after an arrow is rejected, inspect every use of that
+same arrow helper in the active recipe, including inherited scene functions;
+replacing one visible instance does not fix the others. Classify each use by
+its actual role, replace the rejected family where applicable with a suitable
+shared primitive, and inspect its tip, path and clearance at phone size while
+the shot plays. Record which uses remain unchanged and why. A shared helper or
+a passing geometry check alone is not proof of visual acceptance.
+
 ## Maintain continuity and readable scale
 
 Track the same important sample through continuing views. Record anchors,
