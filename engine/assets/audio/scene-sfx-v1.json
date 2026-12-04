@@ -1,0 +1,52 @@
+{
+  "provenance": "Original procedural audio, no recorded reference audio.",
+  "generator": "engine/scripts/synthesize_scene_sfx.py",
+  "sample_rate": 48000,
+  "channels": 1,
+  "cues": [
+    {
+      "file": "wind-gust-v1.wav",
+      "role": "Air movement with an onset and a tail.",
+      "loopable": false,
+      "peak_target_dbfs": -20,
+      "review": "audition-pending",
+      "frames": 72000,
+      "duration_seconds": 1.5,
+      "peak_dbfs": -19.999,
+      "rms_dbfs": -34.358
+    },
+    {
+      "file": "snow-roll-v1.wav",
+      "role": "Soft granular friction while snow rolls.",
+      "loopable": false,
+      "peak_target_dbfs": -22,
+      "review": "audition-pending",
+      "frames": 60000,
+      "duration_seconds": 1.25,
+      "peak_dbfs": -22.0,
+      "rms_dbfs": -36.362
+    },
+    {
+      "file": "water-fill-v1.wav",
+      "role": "Liquid collecting in a vessel.",
+      "loopable": false,
+      "peak_target_dbfs": -22,
+      "review": "audition-pending",
+      "frames": 81600,
+      "duration_seconds": 1.7,
+      "peak_dbfs": -22.0,
+      "rms_dbfs": -33.324
+    },
+    {
+      "file": "water-pour-v1.wav",
+      "role": "Short liquid pour.",
+      "loopable": false,
+      "peak_target_dbfs": -22,
+      "review": "audition-pending",
+      "frames": 57600,
+      "duration_seconds": 1.2,
+      "peak_dbfs": -22.0,
+      "rms_dbfs": -33.191
+    }
+  ]
+}

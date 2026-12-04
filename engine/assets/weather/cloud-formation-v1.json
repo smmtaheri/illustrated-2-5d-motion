@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "cloud-formation-v1",
+  "scope": "Reusable scene-role map for illustrated 2.5D cloud-formation explainers. It contains choreography guidance, not a finished image or fixed storyboard.",
+  "sequence": [
+    {
+      "role": "moisture-source",
+      "shots": ["context", "surface-detail"],
+      "parts": ["layered water or moist surface", "sunlight or local source cue", "symbolic rising trajectory"],
+      "actions": ["independent surface glints", "small markers rise with staggered timing"],
+      "guard": "Water vapor is invisible; do not portray it as a clearly visible white steam plume."
+    },
+    {
+      "role": "transport-and-lift",
+      "shots": ["wide context", "cross-section"],
+      "parts": ["airflow strands", "layered terrain or lifting boundary", "moving air parcel"],
+      "actions": ["carry moist air toward the selected lifting mechanism", "move the parcel upward along that feature"],
+      "guard": "Choose and fact-check one mechanism; the example is not a universal cloud-formation rule."
+    },
+    {
+      "role": "expansion-and-cooling",
+      "shots": ["void-explainer", "cutaway"],
+      "parts": ["parcel volume", "pressure relationship", "optional response instrument"],
+      "actions": ["expand the parcel as it rises", "show cooling on the same event clock"],
+      "guard": "Do not invent numeric readings. Use a gauge only when it clarifies a causal relation."
+    },
+    {
+      "role": "condensation-and-cloud",
+      "shots": ["microphysical close-up", "environmental reveal"],
+      "parts": ["airborne nuclei", "liquid droplets or ice crystals as conditions support", "several overlapping cloud lobes"],
+      "actions": ["form particles around nuclei after saturation", "stagger lobe entrances", "return the camera to reveal the cloud's environment"],
+      "guard": "Keep the scale symbolic. Avoid a single giant drop, opaque steam or one-lobe puff-only growth."
+    }
+  ],
+  "visual_policy": [
+    "Choose different compositions for context, mechanism, microphysics and result; a new crop or heading alone is not shot variety.",
+    "Use native vector/layer components before introducing a new renderer or external art package.",
+    "Keep color, material and depth roles aligned to the active project's style sheet.",
+    "Review the opening cut, mechanism and ending at intended viewing size; leave unplayed motion unaccepted."
+  ],
+  "review_state": "candidate: the recipe supports design choices but does not confer visual or playback acceptance"
+}

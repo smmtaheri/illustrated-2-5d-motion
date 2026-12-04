@@ -46,14 +46,34 @@ occlusion, secondary response and changing states, not decorative texture alone.
 Use characters and instruments only when they help tell this story.
 
 Check [ground contact and readable scale](references/art-direction.md#maintain-continuity-and-readable-scale)
-when buildings, vegetation or instruments share a ground plane. Plan important
-cuts with the [outgoing and incoming frame check](references/art-direction.md#finish-on-the-storys-clock).
+for mounted or grounded subjects. Review the established comparison before the
+moving element enters, and play the opening cut and the last explanatory beat
+at viewing size. Use the [shot timing checks](references/art-direction.md#finish-on-the-storys-clock).
+For explanatory arrows, choose a consistent path and arrowhead and check their
+moving clearance from text and targets; see [diagram arrows](references/art-direction.md#design-explanatory-arrows).
 
-Reuse suitable geometry and motion helpers. Keep subject-specific staging in the
-project; do not copy the whole engine or impose a previous landscape on a new
-subject. Use code/vector assets for exact diagrams and type. Use image creation
-only when bitmap illustration helps and the required tool is available. Add a
-new rendering framework only for a concrete capability or demonstrated benefit.
+Look up suitable geometry and motion in the project's asset register. Adapt
+parameters first. When a reusable form or behavior is missing, compare it with a
+role-matched asset in the project's style, register its editable source and its
+still and motion states, and reference that version from the scene. Keep the
+story geometry, data and staging in the project. Use code/vector assets for exact
+diagrams and type. Use image creation when bitmap illustration helps and the
+required tool is available. Add a rendering framework only for a concrete
+capability or demonstrated benefit.
+
+For a cloud-formation story, use the role sequence in
+[`engine/assets/weather/cloud-formation-v1.1.json`](engine/assets/weather/cloud-formation-v1.1.json)
+and the project's native flow, volume, particle and cloud components. Treat its
+lake-to-slope example as one pathway, not a rule for every cloud. Keep water
+vapor visually symbolic and distinguish it from visible liquid droplets; show
+the lift, cooling/saturation and droplet-formation stages as separate readable
+actions. The cloud should gather from several independently moving lobes or
+layers, not appear only as a single puff or a camera zoom. At the first readable
+frame, the cloud must already read as a connected cloud, not separate bead-like
+lobes. Keep the title-safe area clear of the sun and its halo. A return to a
+previous environment should use a fresh viewpoint or an advanced state. Reuse the project's
+palette and environment assets; add new artwork only when the registered parts
+cannot perform the required role.
 
 ## Build with the local engine
 
@@ -103,11 +123,23 @@ Keep spoken copy separate from screen copy and production notes. Render only
 intended audience text. Use real font files with script coverage and proper
 shaping. Measure emphasis lines below the complete glyphs, including descenders
 and dots, throughout their animation; compare at intended viewing size.
+Keep card text inset from borders and nearby captions clear of visible shadows
+and other moving elements throughout the shot. Check actual shaped glyph bounds
+after transforms at viewing size; see [typography](references/art-direction.md#treat-typography-as-artwork).
 
 Bind related motion and sharp SFX to one event clock. Carry object identity,
 trajectory, state, attachment and contact through continuing views. Do not infer
 anchors from an approximate face or object center. Keep independent mechanism
 channels separate from whole-object/camera transforms.
+
+Plan a small sound map alongside the storyboard. Choose distinct ambience and
+action cues for visible events such as wind, snow friction, rain, filling or
+pouring when the scene calls for them. Design entrances, duration and exits on
+the same clock as the action and leave meaningful quiet around the hook. Reuse
+the project's sound family and balance it around speech; do not add a sound to
+every cut. The bundled original procedural candidates and selection guidance
+are in [scene sound effects](references/recipe-format.md#scene-sound-effects).
+Record the selected cue, role, source and listening status with the project.
 
 Use the voice source and delivery requested by this project, not a mandatory
 provider. Preserve original recordings and keep provider/model/settings/date

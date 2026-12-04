@@ -162,6 +162,28 @@ Imported SFX are WAV audio assets. Use a cue's shared visual `event` when it
 should land sharply. Choose suitable levels and ambience for the project rather
 than treating a technical loudness target as evidence that speech is clear.
 
+## Scene sound effects
+
+Before animating, note each intended sound against a visible event, its start,
+end and visual cause. Keep narration, music, environmental bed and action cues
+separate. A gust can accompany a visible change in wind; friction can begin as
+an object touches snow; a liquid cue can follow filling or pouring. Use rain
+only where the scene calls for it. Let fades and pauses serve the story and
+avoid adding cues automatically to every cut. A marked impact shares the same
+event clock as its visual action. Confirm the timings again against real voice.
+
+The optional files under `engine/assets/audio/` include `air-bed-loop.wav`,
+`distant-rain-loop.wav`, `wind-gust-v1.wav`, `snow-roll-v1.wav`,
+`water-fill-v1.wav` and `water-pour-v1.wav`. The four versioned cues are
+synthetic original candidates, generated locally by
+`engine/scripts/synthesize_scene_sfx.py --out /path/to/new-folder`; their
+technical measurements are in `engine/assets/audio/scene-sfx-v1.json`.
+Choose only cues appropriate to the actual scene and register the file as an
+audio asset before referencing it in a cue. This palette is optional and is
+not a recording of the real phenomenon. An untested candidate needs listening
+in the actual mix; peak and loudness checks cannot establish sound quality or
+speech intelligibility. A project may substitute a properly sourced sound.
+
 ## Background music and mixing
 
 Keep the project's music identity in its style sheet: primary track and version,

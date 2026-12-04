@@ -1,5 +1,28 @@
 # Art direction for illustrated 2.5D motion
 
+## Cloud formation as a visible process
+
+When a story explains cloud formation, use
+[`cloud-formation-v1.1.json`](../engine/assets/weather/cloud-formation-v1.1.json)
+as a role map, not a fixed storyboard. Choose one physically valid lift pathway
+for the episode and state that it is an example. A surface source can establish
+moisture; moving air transports it; terrain, convection or a front can lift it.
+As the air rises and expands, show cooling. At saturation, show vapor
+condensing on small airborne particles into liquid droplets or ice, as the
+episode's conditions support. The cloud becomes visible as an aggregation of
+many small particles, not as opaque steam.
+
+Give each stage a different visual job: environmental context, an airflow or
+cross-section, an uncluttered explanatory view, a close microphysical view, and
+a return to the larger environment. A cut into a void can clarify pressure or
+particle scale, but preserve palette, light and material. Use independently
+moving flow strands, parcel/pressure response, nucleation particles and cloud
+lobes where they help explain the cause. The lobe assembly should have staged
+entries and overlap; inflating one outline alone is not enough. Keep instruments
+without unsupported numeric readings, avoid implying that all cloud water is
+liquid, and label a scientific diagram as symbolic only when viewers otherwise
+could read its scale literally.
+
 Use this before choosing assets or arranging shots; adapt to the current brief.
 
 ## Establish a project style
@@ -33,13 +56,14 @@ incidental detail while preserving soft volume, contact shadows and independent
 action. If the subject feels absent at viewing size, improve its framing and
 visual share before adding decorative objects.
 
-Maintain a small asset register in the project workspace. Record each reusable
-asset's role, ID, version, source, checksum and usage rights. Record scale and
-attachment or pivot when motion depends on them. Keep palette values, actual
-font files and recurring sounds in the project's style sheet. Reuse these
-records across episodes and compare a proposed replacement in the same
-framing before adopting it across a series. Keep episode-specific artwork
-with its project.
+Maintain a small asset register in the project workspace. Search by role before
+drawing. When a needed reusable asset has a new form or behavior, compare its
+silhouette, light and surface with a role-matched asset at the same viewing size.
+Use the same editable layers for a still and its moving version. Record the role,
+ID, version, source, checksum, usage rights, scale, attachment or pivot, and
+which views or actions it supports. Then reference that registered version in
+the scene. Keep the actual palette, fonts and recurring sounds in the project's
+style sheet and author story-specific layout, data and trajectories in the scene.
 
 ## Give each shot work to do
 
@@ -54,11 +78,42 @@ or clue. A historical opening can establish time and place while the picture
 supplies the mystery. Record what the first cut adds, then check both shots
 against the actual take at normal speed.
 
+An explanation of a reported number starts with the quantity and what its unit
+means in a visible example. Show how the value is measured before explaining a
+prediction or calculation that depends on it. In the opening composition and
+actual cover frame, give large shapes identifiable roles such as a floor,
+wall, or work surface. Connect their edges to the same perspective and
+establish the subject's place in that space at viewing size.
+
+Give the approved storyboard and the recipe a common shot ID. Keep one
+phone-size frame address per shot, along with the narration beat, audience text,
+visible action and evidence for any factual claim. Record the exact storyboard
+version. Flag a changed camera angle, framing or story purpose before refining
+motion. For important cuts record where the viewer looks on each side and what
+happens across the cut. Compare the compiled storyboard to those same IDs.
+
+Keep the cue plan on the scene timeline. Record the purpose, source/version,
+event, onset and length for each effect, and the routing of voice, ambience and
+music. Use the same event for salient sounds and their visible action. Name
+unheard or provisional tracks accordingly. Compare them under the actual
+narration at playback speed before approving the mix.
+
 Choose framing for the information: establish the environment; reveal a hidden
 section; follow a transformation; compare states; show the resulting effect.
 Change composition when the new fact needs it. Do not convert a complete story
 into one static canvas with sequential callouts. Purposeful returns can reinforce
 a result when something meaningful has changed.
+
+For a paired comparison, match camera angle, scale and a visible baseline.
+Inspect the first frame in which both subjects are established, before the
+movement or added part. Both silhouettes and contact surfaces should read at
+viewing size. If they are too small, reframe both by the same factor or change
+the layout. Show the mount or support for any added part and move it with its
+assembly. Time the next highlight to the difference being read.
+When the question becomes directional, pick a view that makes the relevant
+boundary and angle easy to see. Keep that boundary and the arrow pivot fixed
+while the direction changes. These patterns work with the setting and geometry
+defined by the current scene.
 
 For distributed processes, show a readable population with variation in depth,
 speed, scale or state. Then isolate a sample if that helps explain the change.
@@ -69,6 +124,12 @@ Compose useful foreground, main and background planes with clear silhouettes,
 occlusion and restrained relative motion. Secondary action should reinforce the
 main cause: a surface reacts, a gauge responds, a boundary moves, nearby actors
 change together. Keep enough quiet space for text and the focal action.
+
+Compare consecutive explanatory shots by the visible relationship and action
+each adds. Repeated crops or headings on the same plate do not establish a new
+view. When a concept becomes clearer without the surrounding setting, consider
+a dedicated focused view with the subject and its meaningful change dominant;
+connect it spatially or narratively to the preceding and following shots.
 
 Check depth in a representative still at the intended viewing size before
 animating. Use a legible silhouette and light-to-shadow change on the main
@@ -81,6 +142,37 @@ For a layer or field, show its extent, its boundary and the change inside it.
 Keep the source and result legible. If using graphs, preserve comparable axes
 and units, distinguish measured values from schematic trends and reveal each
 comparison on the phrase it explains.
+
+## Design explanatory arrows
+
+An arrow must express a specific direction, transfer or connection; first place
+its start and destination and reserve space around actual rendered text, numbers
+and units. When the object alone communicates the relationship, omit the arrow.
+Choose an existing project-approved arrow family when it fits; a weather-flow
+arrow or a thick landscape symbol is not automatically a suitable chart callout.
+
+Use a deliberate straight line or smooth curve with a consistent stroke, rounded
+joins and a single clear arrowhead aligned with the end tangent. Pick size,
+contrast and color from the project style; do not mandate a universal color or
+decorate a scene with unconnected arrows. Keep the tip away from unrelated actors,
+and maintain enough gap that moving text, dots, units and arrow remain distinct.
+Animate the shaft and head coherently and leave time to read the result; cue any
+sound to the same event, not to a separate guessed timestamp.
+
+`engine/scripts/guide_arrow.py` optionally builds native editable recipe layers
+for a cubic callout and checks supplied local-coordinate exclusion boxes. The
+helper is not a visual approval or a layout engine: derive boxes from the actual
+font and animation, include any camera/group transform and account for the entire
+motion interval. Preview before, during and after the reveal and through the cut,
+at intended display size. A geometry check or one still cannot establish smooth
+motion or prevent every transform-dependent collision. Compare shape and timing
+with the reference selected for this role; record unreviewed playback as pending.
+
+For a Python-authored recipe, `guide_arrow("relation", start, control1, control2,
+end, avoid=[(left, top, width, height)])` returns the shaft and head layers;
+each point uses the same local coordinate space as `avoid`. Import it from
+`engine.scripts.guide_arrow`. Set color, width, timing and clearance for the
+actual project, and append the returned layers to the appropriate shot.
 
 ## Keep close particle views readable
 
@@ -122,11 +214,16 @@ change is easy to compare.
 
 Keep a grounded object, the surface at its foot and its contact shadow in the
 same world transform. Give buildings, trunks and poles fixed local anchors.
+Recheck each reappearance and each change of crop, viewpoint or camera: compare
+the actual base to its support surface in the same depth plane. A previously
+grounded view does not establish contact in the next shot. If the base is out
+of frame, surrounding visual cues should still make the support understandable.
 Apply camera travel to the group and parallax to genuinely separate depth
 planes. Animate the part acted on, such as cloth attached to a pole or a branch
 attached to a trunk. In an encoded pan or push, track a point at the base and a
-nearby point on the ground at the start, middle and end. The contact should
-stay attached as both points move in the frame.
+nearby point on its contact surface at the start, middle and end. Check both
+their alignment and whether the crop or foreground occlusion still makes the
+contact legible. A mounted instrument needs the same check at its attachment.
 
 Estimate proportions against a reference at comparable depth, such as a
 doorway, person, floor height or mounted instrument. Compare ground contacts
@@ -164,6 +261,20 @@ and smallest labels at phone width. For RTL scripts, check shaping, reading orde
 and mixed-script handles separately. Align title arrival with the relevant spoken
 idea, not simply with the start of a shot.
 
+Treat card text and nearby captions as part of the same composition: leave a
+visible interior inset on all sides for text inside a card, and a distinct gap
+between text outside the card and its border, visible shadow and other moving
+elements. Measure the bounds of the actual shaped glyphs (including dots and
+descenders) using the chosen font. Inspect entry, motion, settles and exit in
+screen space after camera/group transforms, including the closest approaches
+between keyframes, and verify at viewing size. If a renderer's RTL text metrics
+are unreliable, derive rendered-ink bounds from a transparent raster mask rather
+than guessing from text width. Expand the card or move/reflow text when needed;
+never hide the clash by shrinking the minimum readable font. The optional
+`engine/scripts/text_clearance.py` checks caller-provided screen-space glyph,
+card and obstacle bounds at sampled frames; it does not calculate fonts, shadow
+visibility or transforms, and cannot establish visual acceptance by itself.
+
 ## Finish on the story's clock
 
 Plan neighboring shots together: record the outgoing state, what the incoming
@@ -185,6 +296,12 @@ Choose cuts and transitions for continuity or contrast. Camera movement supports
 the changing system and should not become the only source of movement. Check
 holds in playback; allow time to understand a result, without adding silence to
 fill the initial duration estimate.
+
+Play the first cut with the actual take even when it falls outside the opening
+probe. Review the last explanatory beat in order, covering its full duration.
+Trace each new spoken idea to a visible change or a deliberate hold for reading
+the result. A bounded probe can cover several of these checks when their times
+overlap.
 
 If a brand ending is requested, design its background and event order explicitly.
 Start its entry when the closing invitation needs it, settle the mark, complete

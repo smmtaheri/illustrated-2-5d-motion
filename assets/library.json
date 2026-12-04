@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Exact reusable font and procedural SFX library; no speech, recordings or output media. Font notices live in engine/assets/fonts/LICENSE-*.txt.",
+  "scope": "Reusable weather-motion recipes plus exact shared fonts and procedural SFX; no speech, recordings or output media. Font notices live in engine/assets/fonts/LICENSE-*.txt.",
   "files": [
     {
       "path": "engine/assets/audio/air-bed-loop.wav",
@@ -21,6 +21,12 @@
       "bytes": 384044
     },
     {
+      "path": "engine/assets/audio/snow-roll-v1.wav",
+      "kind": "shared-procedural-sfx",
+      "sha256": "e39119435c81847fb7211cecf67412c640bd76b7b5cdeec08568acf717b6adc7",
+      "bytes": 120044
+    },
+    {
       "path": "engine/assets/audio/soft-resolve.wav",
       "kind": "shared-procedural-sfx",
       "sha256": "9dcfee9d2b28b8ecae922fa7c0dfcd55eacacb150d688f182d4cf384e63f884d",
@@ -31,6 +37,24 @@
       "kind": "shared-procedural-sfx",
       "sha256": "b73e401a0c84d512f924ff10dfe747beec4e6648ca9017611f2f31a15adfc4e3",
       "bytes": 8684
+    },
+    {
+      "path": "engine/assets/audio/water-fill-v1.wav",
+      "kind": "shared-procedural-sfx",
+      "sha256": "96a2d989e4189479b275897a17764f6ae8bbd64b8dcd0f1c09e4b4a328acd30a",
+      "bytes": 163244
+    },
+    {
+      "path": "engine/assets/audio/water-pour-v1.wav",
+      "kind": "shared-procedural-sfx",
+      "sha256": "37cd7d418371bb1b21285d99205be8d83c944e9b9edbc4f261699cfa11e17e3d",
+      "bytes": 115244
+    },
+    {
+      "path": "engine/assets/audio/wind-gust-v1.wav",
+      "kind": "shared-procedural-sfx",
+      "sha256": "973c45855895416023189435d8dd4c5208cecc778ff9caa22725b237eb96155b",
+      "bytes": 144044
     },
     {
       "path": "engine/assets/fonts/DejaVuSans-Bold.ttf",
@@ -127,6 +151,18 @@
       "kind": "shared-procedural-sfx",
       "sha256": "4e5ec970ed139083ef5bdee181a2a3bd5025970bf7beaf045bcbfdad3339b4e6",
       "bytes": 23084
+    },
+    {
+      "path": "engine/assets/weather/cloud-formation-v1.json",
+      "kind": "reusable-weather-motion-recipe",
+      "sha256": "f339c1c0fa4ac9656076fa807db046b7b4564d30ce92b878fce718e7de097b5e",
+      "bytes": 2534
+    },
+    {
+      "path": "engine/assets/weather/cloud-formation-v1.1.json",
+      "kind": "reusable-weather-motion-recipe",
+      "sha256": "47a31720fc809425cc01b038e52ee6ebf9f91e5961632ba3de216d7d4acd6573",
+      "bytes": 2995
     }
   ]
 }
