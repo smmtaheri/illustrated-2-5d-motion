@@ -38,6 +38,8 @@ property, spatial relationship and visible consequence. Choose context, section,
 close detail, comparison or result as useful; there is no universal shot count.
 A crop or new heading on one static composition does not establish scene variety.
 Camera motion supports object action; a zoom cannot substitute for it.
+Use the [explanatory void checks](references/art-direction.md#design-an-explanatory-void)
+when the brief calls for an isolated mechanism, instrument, or comparison.
 
 For a field or population, establish the distributed action before following an
 individual sample. Match subject, environment and instruments in material,
@@ -126,6 +128,8 @@ and dots, throughout their animation; compare at intended viewing size.
 Keep card text inset from borders and nearby captions clear of visible shadows
 and other moving elements throughout the shot. Check actual shaped glyph bounds
 after transforms at viewing size; see [typography](references/art-direction.md#treat-typography-as-artwork).
+Time figures and labels to the narrated idea they explain. Hold each long enough
+to read, and check both sides of the cut for early reveals and stray flashes.
 
 Bind related motion and sharp SFX to one event clock. Carry object identity,
 trajectory, state, attachment and contact through continuing views. Do not infer
@@ -184,7 +188,8 @@ project explicitly requests a different format:
 - **Caption:** one short, curiosity-provoking question, optionally followed by
   one brief intriguing sentence, plus a few topic-relevant hashtags. Keep the
   answer in the film; omit explanatory paragraphs, narration summaries and an
-  automatic follow CTA. Project-specific brand tags come from that project.
+  automatic follow CTA. Honor the project's line format and hashtag cap,
+  counting required brand tags toward the total. Check the actual copyable text.
 
 Before handoff, check both the cover's source frame in this delivered video and
 the caption's short format. A successful encode does not complete these checks.

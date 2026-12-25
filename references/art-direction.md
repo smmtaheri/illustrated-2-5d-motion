@@ -25,6 +25,19 @@ could read its scale literally.
 
 Use this before choosing assets or arranging shots; adapt to the current brief.
 
+## Design an explanatory void
+
+When the brief calls for a dedicated scientific void, stage each scientific
+explanation in it from the storyboard onward. Let the environmental shot
+establish the source or show the outcome. Connect the cut by carrying an actor,
+direction or spatial cue into the explanatory view.
+
+Use the project's depth, palette and lighting in a quiet space that lets the
+physical change lead the frame. Show the initial state, the mechanism and the
+observable result. Match any instrument's response to the same event that
+changes the measured quantity. Use a distinct arrangement for each visual job
+and check that the mechanism can be followed at phone width with the heading hidden.
+
 ## Establish a project style
 
 Choose an actual reference for each relevant role: overall illustration family,
@@ -143,6 +156,13 @@ Keep the source and result legible. If using graphs, preserve comparable axes
 and units, distinguish measured values from schematic trends and reveal each
 comparison on the phrase it explains.
 
+For a map or other layered visualization, carry a point of interest across
+the measurement, field and legend views. Derive displayed values, color bins,
+contours and the legend from the same data. Bring in the title, time window
+and units when they are needed to read the result. If you show a real chart
+beside an exercise, preserve its original scales, credit its source and
+identify the exercise data on screen.
+
 ## Design explanatory arrows
 
 An arrow must express a specific direction, transfer or connection; first place
@@ -189,6 +209,15 @@ check both sides of any cut and compare the result at intended viewing size
 with a project reference used for that role. Hide optional headings on one
 pass to see whether the action carries the explanation. Check timing with the
 current narration and record any playback or listening still to be reviewed.
+
+In contact freezing, make the incoming liquid legible before impact. Anchor
+any spreading film and the advancing solid layer to the same contact surface.
+For a molecular explanation, show temporary organization and dispersal as
+separate actions. Introduce a stable template as an existing surface, and
+reveal new crystal structure starting at that surface. Use a fixed chamber
+boundary when showing a material balance, and make the retained material and
+each depicted loss distinguishable. At the final scale, connect falling
+particles to a readable ground surface with varied contact times and sizes.
 
 When revising a scene after an arrow is rejected, inspect every use of that
 same arrow helper in the active recipe, including inherited scene functions;
@@ -237,6 +266,16 @@ is optional; if present, give it a useful response or action and match its detai
 level to the scene. Instruments are optional too: draw meaningful tick spacing,
 units, ranges and pointer/column motion; preserve the measurement's relationship
 to the event rather than animating it independently for decoration.
+
+For an explanatory pressure model, a weighted piston can turn an external
+pressure change into a visible cause. Show the same amount of gas on either
+side of the change, with a fixed cylinder base, a moving piston face and a
+volume marker bounded by the base and face. Keep the pressure connection
+inside the gas chamber. With an insulated expansion model, synchronize the
+mechanical action, volume marker, pressure reading and thermometer with
+the same event clock. Identify the apparatus as a model when cutting from
+a natural setting. If values are qualitative, align the readings with the
+direction of change and omit numerical measurements.
 
 An optical enlargement needs a clear source region, an arrival at the enlarged
 scale, and a stable scale for the event being explained. Keep enlargement,
@@ -291,6 +330,13 @@ hide repeated information/layouts, unexplained scale changes or accidental
 state resets. Keep useful reading holds and purposeful returns when the result
 or understanding advances; constant novelty and extra transition effects are
 not goals by themselves.
+
+For each storyboard beat, identify which assets are visible, their initial
+states, and the change and result the viewer should see. Compare beats with
+camera motion set aside. If the composition and relationships stay the same,
+use a meaningful change within the frame, reframe around the new information,
+or shorten the repeated beat. When showing assets for approval, pair a still
+with a short clip of the relevant action for each new moving asset.
 
 Choose cuts and transitions for continuity or contrast. Camera movement supports
 the changing system and should not become the only source of movement. Check
