@@ -1,0 +1,437 @@
+{
+  "title": "One-way gate: a schematic",
+  "width": 360,
+  "fps": 30,
+  "creative_profile": "technical.json",
+  "shots": [
+    {
+      "id": "open",
+      "frames": 60,
+      "view": "cutaway",
+      "layout": "open",
+      "information": "Forward travel opens the hinged gate.",
+      "voice": "This direction pushes the gate open.",
+      "action": {
+        "actor": "gate",
+        "channel": "rotation",
+        "description": "The gate pivots out of the passage and returns after the marker crosses."
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "w": 540,
+          "h": 960,
+          "x": 270,
+          "y": 480,
+          "fill": "$color.background",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -270.0,
+          "top": -480.0
+        },
+        {
+          "kind": "shape",
+          "w": 400,
+          "h": 165,
+          "x": 270,
+          "y": 492,
+          "fill": "$color.frame",
+          "material": {
+            "tone": "slate",
+            "depth": 5,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 30,
+          "left": -200.0,
+          "top": -82.5
+        },
+        {
+          "kind": "shape",
+          "w": 380,
+          "h": 102,
+          "x": 270,
+          "y": 492,
+          "fill": "$color.ghost",
+          "material": {
+            "tone": "slate",
+            "depth": 1,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 20,
+          "left": -190.0,
+          "top": -51.0
+        },
+        {
+          "kind": "shape",
+          "w": 34,
+          "h": 24,
+          "x": 249,
+          "y": 527,
+          "fill": "$color.ink",
+          "material": {
+            "tone": "slate",
+            "depth": 2,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 4,
+          "left": -17.0,
+          "top": -12.0
+        },
+        {
+          "kind": "group",
+          "id": "gate",
+          "x": 270,
+          "y": 442,
+          "rotation": {
+            "keys": [
+              [
+                0,
+                0
+              ],
+              [
+                0.56,
+                0
+              ],
+              [
+                1.08,
+                -72
+              ],
+              [
+                1.47,
+                -72
+              ],
+              [
+                1.82,
+                0
+              ]
+            ],
+            "ease": "smooth"
+          },
+          "layers": [
+            {
+              "kind": "shape",
+              "w": 14,
+              "h": 86,
+              "x": 0,
+              "y": 44,
+              "fill": "$color.ink",
+              "material": {
+                "tone": "slate",
+                "depth": 2,
+                "grain": 0.06,
+                "lip": 0
+              },
+              "radius": 5,
+              "left": -7.0,
+              "top": -43.0
+            }
+          ]
+        },
+        {
+          "kind": "shape",
+          "w": 74,
+          "h": 38,
+          "x": {
+            "keys": [
+              [
+                0,
+                130
+              ],
+              [
+                1.42,
+                386
+              ]
+            ],
+            "ease": "smooth"
+          },
+          "y": 492,
+          "fill": "$color.signal",
+          "material": {
+            "tone": "slate",
+            "depth": 4,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 16,
+          "id": "slug",
+          "left": -37.0,
+          "top": -19.0
+        },
+        {
+          "kind": "shape",
+          "rx": 7,
+          "ry": 7,
+          "x": 270,
+          "y": 442,
+          "fill": "$color.ink",
+          "material": {
+            "tone": "slate",
+            "depth": 1
+          }
+        },
+        {
+          "kind": "label",
+          "text": "Gate opens",
+          "x": 270,
+          "y": 324,
+          "size": 26,
+          "fill": "$color.ink"
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "frames": 60,
+      "view": "comparison",
+      "layout": "closed",
+      "information": "Reverse travel meets the closed gate.",
+      "voice": "From the other side, the gate stays shut.",
+      "action": {
+        "actor": "slug",
+        "channel": "position",
+        "description": "The marker approaches the supported gate and stops."
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "w": 540,
+          "h": 960,
+          "x": 270,
+          "y": 480,
+          "fill": "$color.background",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -270.0,
+          "top": -480.0
+        },
+        {
+          "kind": "shape",
+          "w": 400,
+          "h": 165,
+          "x": 270,
+          "y": 492,
+          "fill": "$color.frame",
+          "material": {
+            "tone": "slate",
+            "depth": 5,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 30,
+          "left": -200.0,
+          "top": -82.5
+        },
+        {
+          "kind": "shape",
+          "w": 380,
+          "h": 102,
+          "x": 270,
+          "y": 492,
+          "fill": "$color.ghost",
+          "material": {
+            "tone": "slate",
+            "depth": 1,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 20,
+          "left": -190.0,
+          "top": -51.0
+        },
+        {
+          "kind": "shape",
+          "w": 14,
+          "h": 86,
+          "x": 270,
+          "y": 486,
+          "fill": "$color.ink",
+          "material": {
+            "tone": "slate",
+            "depth": 2,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 5,
+          "left": -7.0,
+          "top": -43.0
+        },
+        {
+          "kind": "shape",
+          "w": 34,
+          "h": 24,
+          "x": 249,
+          "y": 527,
+          "fill": "$color.ink",
+          "material": {
+            "tone": "slate",
+            "depth": 2,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 4,
+          "left": -17.0,
+          "top": -12.0
+        },
+        {
+          "kind": "shape",
+          "w": 74,
+          "h": 38,
+          "x": {
+            "keys": [
+              [
+                0,
+                386
+              ],
+              [
+                1.12,
+                314
+              ]
+            ],
+            "ease": "smooth"
+          },
+          "y": 492,
+          "fill": "$color.signal",
+          "material": {
+            "tone": "slate",
+            "depth": 4,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "radius": 16,
+          "id": "slug",
+          "left": -37.0,
+          "top": -19.0
+        },
+        {
+          "kind": "shape",
+          "rx": 7,
+          "ry": 7,
+          "x": 270,
+          "y": 442,
+          "fill": "$color.ink",
+          "material": {
+            "tone": "slate",
+            "depth": 1
+          }
+        },
+        {
+          "kind": "label",
+          "text": "Gate stops reverse travel",
+          "x": 270,
+          "y": 324,
+          "size": 26,
+          "fill": "$color.ink"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "frames": 48,
+      "view": "brand",
+      "layout": "end",
+      "information": "The sign-off appears after the comparison.",
+      "voice": "Workshop diagrams.",
+      "action": {
+        "actor": "marker",
+        "channel": "position",
+        "description": "The accent marker slides into its final position."
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "w": 540,
+          "h": 960,
+          "x": 270,
+          "y": 480,
+          "fill": "$color.background",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -270.0,
+          "top": -480.0
+        },
+        {
+          "kind": "shape",
+          "w": 220,
+          "h": 3,
+          "x": 270,
+          "y": 518,
+          "fill": "$color.frame",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -110.0,
+          "top": -1.5
+        },
+        {
+          "kind": "shape",
+          "w": 40,
+          "h": 9,
+          "x": {
+            "keys": [
+              [
+                0,
+                180
+              ],
+              [
+                0.65,
+                270
+              ]
+            ],
+            "ease": "smooth"
+          },
+          "y": 518,
+          "fill": "$color.signal",
+          "material": {
+            "tone": "slate",
+            "depth": 1,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "id": "marker",
+          "radius": 3,
+          "left": -20.0,
+          "top": -4.5
+        },
+        {
+          "kind": "label",
+          "text": "Workshop diagrams",
+          "x": 270,
+          "y": 452,
+          "size": 34,
+          "fill": "$color.ink"
+        }
+      ],
+      "end_card": true,
+      "events": {
+        "mark-settled": 20
+      },
+      "cues": [
+        {
+          "event": "mark-settled",
+          "sound": "soft-tick",
+          "frames": 12,
+          "gain_db": -17,
+          "meaning": "Accent reaches center"
+        }
+      ]
+    }
+  ]
+}

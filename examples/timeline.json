@@ -1,0 +1,210 @@
+{
+  "title": "Fictional expedition timeline",
+  "width": 360,
+  "fps": 30,
+  "creative_profile": "technical.json",
+  "shots": [
+    {
+      "id": "departure",
+      "frames": 60,
+      "view": "route",
+      "layout": "departure",
+      "information": "The team leaves camp.",
+      "voice": "The team leaves camp.",
+      "action": {
+        "actor": "party",
+        "channel": "position",
+        "description": "The party moves from camp to the first marker."
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "w": 540,
+          "h": 960,
+          "x": 270,
+          "y": 480,
+          "fill": "$color.background",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -270.0,
+          "top": -480.0
+        },
+        {
+          "kind": "shape",
+          "w": 335,
+          "h": 4,
+          "x": 270,
+          "y": 513,
+          "fill": "$color.frame",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -167.5,
+          "top": -2.0
+        },
+        {
+          "kind": "shape",
+          "w": 20,
+          "h": 20,
+          "x": {
+            "keys": [
+              [
+                0,
+                113
+              ],
+              [
+                0.85,
+                233
+              ]
+            ],
+            "ease": "smooth"
+          },
+          "y": 513,
+          "fill": "$color.signal",
+          "material": {
+            "tone": "slate",
+            "depth": 2,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "id": "party",
+          "radius": 10,
+          "left": -10.0,
+          "top": -10.0
+        },
+        {
+          "kind": "label",
+          "text": "Camp",
+          "x": 110,
+          "y": 575,
+          "size": 26,
+          "fill": "$color.ink"
+        },
+        {
+          "kind": "label",
+          "text": "Departure",
+          "x": 270,
+          "y": 342,
+          "size": 36,
+          "fill": "$color.ink"
+        },
+        {
+          "kind": "label",
+          "text": "Fictional timeline",
+          "x": 270,
+          "y": 270,
+          "size": 20,
+          "fill": "$color.ink"
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "frames": 60,
+      "view": "route-result",
+      "layout": "arrival",
+      "information": "The team reaches the station.",
+      "voice": "The station is the last stop.",
+      "action": {
+        "actor": "arrival-marker",
+        "channel": "position",
+        "description": "The party completes the route."
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "w": 540,
+          "h": 960,
+          "x": 270,
+          "y": 480,
+          "fill": "$color.background",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -270.0,
+          "top": -480.0
+        },
+        {
+          "kind": "shape",
+          "w": 335,
+          "h": 4,
+          "x": 270,
+          "y": 513,
+          "fill": "$color.frame",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -167.5,
+          "top": -2.0
+        },
+        {
+          "kind": "shape",
+          "w": 20,
+          "h": 20,
+          "x": {
+            "keys": [
+              [
+                0,
+                233
+              ],
+              [
+                0.85,
+                432
+              ]
+            ],
+            "ease": "smooth"
+          },
+          "y": 513,
+          "fill": "$color.signal",
+          "material": {
+            "tone": "slate",
+            "depth": 2,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "id": "arrival-marker",
+          "radius": 10,
+          "left": -10.0,
+          "top": -10.0
+        },
+        {
+          "kind": "label",
+          "text": "Station",
+          "x": 435,
+          "y": 575,
+          "size": 26,
+          "fill": "$color.ink"
+        },
+        {
+          "kind": "label",
+          "text": "Arrival",
+          "x": 270,
+          "y": 342,
+          "size": 36,
+          "fill": "$color.ink"
+        },
+        {
+          "kind": "label",
+          "text": "Fictional timeline",
+          "x": 270,
+          "y": 270,
+          "size": 20,
+          "fill": "$color.ink"
+        }
+      ]
+    }
+  ]
+}

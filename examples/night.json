@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "Night exhibit",
+  "preferences": {
+    "camera": "Locked comparison at identical scale",
+    "voice": "Optional clean spoken lines",
+    "material": "Soft matte edges with high contrast"
+  },
+  "colors": {
+    "background": "#152032",
+    "frame": "#294463",
+    "ink": "#CBE9F0",
+    "signal": "#FFC779",
+    "ghost": "#24394D"
+  },
+  "language": {
+    "overall": "en"
+  },
+  "typography": {
+    "regular": "DejaVuSans.ttf",
+    "bold": "DejaVuSans-Bold.ttf",
+    "licenses": [
+      "LICENSE-DejaVu.txt"
+    ]
+  },
+  "audio": {
+    "mode": "sound_only"
+  },
+  "ending": "card"
+}

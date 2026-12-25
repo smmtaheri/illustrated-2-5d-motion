@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from array import array
 import copy
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -93,22 +94,58 @@ process.env.NODE_PATH=path.join(root,'node_modules');require('node:module').Modu
              "--out", str(folder / "persian-picture"), "--probe", "--seconds", "1", "--picture-only"])
         checks.extend(["persian-custom-font-render", "voice-handoff-preserves-spoken-text", "pending-audio-blocked-before-encode"])
 
-        narrated = copy.deepcopy(persian)
-        narrated["audio"] = {"mode": "narrated"}
-        ready = compile_case("narrated-fonts", narrated)
-        script = json.loads((ready / "voice-script.json").read_text())
-        assert isinstance(script["beats"], list) and script["beats"][0]["text"] == narrated["shots"][0]["voice"]
-        # Local synthetic signal checks muxing only. It is not recorded speech.
+        previous = {path.relative_to(output): hashlib.sha256(path.read_bytes()).hexdigest()
+                    for path in output.rglob("*") if path.is_file()}
+        duplicate = run(["node", str(ENGINE / "render_project.cjs"), "--plan", str(project / "plan.json"),
+                         "--out", str(output), "--probe", "--seconds", "2", "--picture-only"], expected=1)
+        assert "Output already exists" in duplicate.stderr
+        assert previous == {path.relative_to(output): hashlib.sha256(path.read_bytes()).hexdigest()
+                            for path in output.rglob("*") if path.is_file()}
+        checks.append("existing-render-preserved")
+
+        # Synthetic signal checks muxing, never interpretation of speech.
         rate = 16000
         samples = array("h", (round(1200 * math.sin(2 * math.pi * 440 * i / rate)) for i in range(3 * rate)))
-        if sys.byteorder != "little":
-            samples.byteswap()
-        with wave.open(str(ready / "narration.wav"), "wb") as audio:
-            audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(rate); audio.writeframes(samples.tobytes())
+        recording = folder / "aligned.wav"
+        with wave.open(str(recording), "wb") as audio:
+            audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(rate)
+            audio.writeframes(samples.tobytes())
+        ready_plans = []
+        for version in ("ready-first", "ready-recompile"):
+            ready = folder / version
+            run([sys.executable, str(ENGINE / "compile_scenario.py"), "--recipe", str(pending.parent / "recipe.json"),
+                 "--out", str(ready), "--narration", str(recording)])
+            plan = json.loads((ready / "plan.json").read_text())
+            assert plan["audio"]["mode"] == "narrated" and "pending_user_narration" not in plan["audio"]
+            script = json.loads((ready / "voice-script.json").read_text())
+            assert script["beats"][0]["text"] == persian["shots"][0]["voice"]
+            binding = json.loads((ready / "narration-binding.json").read_text())
+            assert binding["audio_sha256"] == hashlib.sha256(recording.read_bytes()).hexdigest()
+            ready_plans.append(plan)
+        assert ready_plans[0] == ready_plans[1]
         run(["node", str(ENGINE / "render_project.cjs"), "--plan", str(ready / "plan.json"),
              "--out", str(folder / "audio-probe"), "--probe", "--seconds", "1"])
         assert (folder / "audio-probe/final.mp4").is_file()
-        checks.extend(["custom-font-narration-beat-list", "supplied-audio-mux"])
+        too_long = folder / "too-long.wav"
+        with wave.open(str(too_long), "wb") as audio:
+            audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(rate)
+            audio.writeframes(samples.tobytes() * 2)
+        failed = run([sys.executable, str(ENGINE / "compile_scenario.py"), "--recipe", str(pending.parent / "recipe.json"),
+                      "--out", str(folder / "too-long"), "--narration", str(too_long)], expected=1)
+        assert "Retiming" in failed.stderr and not (folder / "too-long").exists()
+        checks.extend(["same-recipe-voice-binding-and-recompile", "supplied-audio-mux", "reject-overlong-narration"])
+
+        for recipe_id, profile, has_ending, mode in (("gate", "technical.json", False, "silent"),
+                                                   ("gate-night", "night.json", True, "sound_only")):
+            plan_dir = folder / recipe_id
+            run([sys.executable, str(ENGINE / "compile_scenario.py"), "--recipe", str(ROOT / "examples/gate.json"),
+                 "--out", str(plan_dir), "--profile", profile])
+            applied = json.loads((plan_dir / "applied-profile.json").read_text())
+            assert bool(applied["included_end_card"]) == has_ending and applied["audio"]["mode"] == mode
+            plans = json.loads((plan_dir / "scenes.json").read_text())
+            assert plans["shots"]["open"]["layers"][0]["fill"] == applied["used_colors"]["background"]
+            assert ("end" in plans["shots"]) == has_ending
+        checks.append("profile-applies-palette-and-optional-ending")
     print(json.dumps({"status": "pass", "checks": checks,
                       "scope": "Temporary technical fixtures only. No production film, voice provider, external audio service or perceptual/listening claim."}, indent=2))
     return 0

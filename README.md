@@ -47,8 +47,10 @@ copy first; wait for my recorded voice before rendering.
 
 Start with [SKILL.md](SKILL.md), then use the
 [art-direction guide](references/art-direction.md) when planning a new film.
-See [the recipe reference](references/recipe-format.md) for a minimal local
-example, supported layer fields, validation and narration handoff.
+See [the recipe reference](references/recipe-format.md) for supported layer
+fields and narration handoff. The [runnable examples](examples/README.md)
+include a paired style preview and an RTL data view. Reuse an editable
+[creative profile](references/creative-profile.md) for the next film.
 
 The native renderer uses Python, Node/Canvas and FFmpeg, with portrait 9:16 as its
 current baseline. It is a code-assisted creative workflow, not a one-command

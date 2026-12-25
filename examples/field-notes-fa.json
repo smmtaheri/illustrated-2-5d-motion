@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "Persian field notes",
+  "preferences": {
+    "camera": "Locked comparison at identical scale",
+    "voice": "Optional clean spoken lines",
+    "material": "Soft matte edges with high contrast"
+  },
+  "colors": {
+    "background": "#E5EDE6",
+    "frame": "#BACCC1",
+    "ink": "#25443D",
+    "signal": "#8C5233",
+    "ghost": "#D2E0D6"
+  },
+  "language": {
+    "overall": "fa"
+  },
+  "typography": {
+    "regular": "NotoSansArabic-Regular.ttf",
+    "bold": "NotoSansArabic-Bold.ttf",
+    "licenses": [
+      "LICENSE-Noto.txt"
+    ]
+  },
+  "audio": {
+    "mode": "silent"
+  },
+  "ending": "none"
+}

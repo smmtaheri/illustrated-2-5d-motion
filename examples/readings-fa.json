@@ -1,0 +1,176 @@
+{
+  "title": "مقایسهٔ مقدارهای فرضی",
+  "width": 360,
+  "fps": 30,
+  "creative_profile": "field-notes-fa.json",
+  "shots": [
+    {
+      "id": "compare",
+      "frames": 60,
+      "view": "graph",
+      "layout": "compare",
+      "information": "Two hypothetical readings share a baseline.",
+      "voice": "این دو عدد فرضی‌اند و از یک خط مبنا خوانده می‌شوند.",
+      "action": {
+        "actor": "bars",
+        "channel": "deformation",
+        "description": "Both bars rise from the same baseline to different heights."
+      },
+      "layers": [
+        {
+          "kind": "shape",
+          "w": 540,
+          "h": 960,
+          "x": 270,
+          "y": 480,
+          "fill": "$color.background",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -270.0,
+          "top": -480.0
+        },
+        {
+          "kind": "shape",
+          "w": 330,
+          "h": 3,
+          "x": 270,
+          "y": 609,
+          "fill": "$color.ink",
+          "material": {
+            "tone": "slate",
+            "depth": 0,
+            "grain": 0.06,
+            "lip": 0
+          },
+          "left": -165.0,
+          "top": -1.5
+        },
+        {
+          "kind": "group",
+          "id": "bars",
+          "alpha": {
+            "keys": [
+              [
+                0,
+                0.2
+              ],
+              [
+                0.85,
+                1
+              ]
+            ],
+            "ease": "smooth"
+          },
+          "layers": [
+            {
+              "kind": "shape",
+              "w": 82,
+              "h": {
+                "keys": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.85,
+                    100
+                  ]
+                ],
+                "ease": "smooth"
+              },
+              "left": -41,
+              "top": {
+                "keys": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.85,
+                    -100
+                  ]
+                ],
+                "ease": "smooth"
+              },
+              "x": 175,
+              "y": 608,
+              "fill": "#D68949",
+              "material": {
+                "tone": "earth",
+                "depth": 1,
+                "grain": 0
+              }
+            },
+            {
+              "kind": "shape",
+              "w": 82,
+              "h": {
+                "keys": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.85,
+                    200
+                  ]
+                ],
+                "ease": "smooth"
+              },
+              "left": -41,
+              "top": {
+                "keys": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0.85,
+                    -200
+                  ]
+                ],
+                "ease": "smooth"
+              },
+              "x": 364,
+              "y": 608,
+              "fill": "#839BCA",
+              "material": {
+                "tone": "slate",
+                "depth": 1,
+                "grain": 0
+              }
+            }
+          ]
+        },
+        {
+          "kind": "label",
+          "text": "۵ واحد",
+          "x": 175,
+          "y": 650,
+          "size": 26,
+          "fill": "$color.ink"
+        },
+        {
+          "kind": "label",
+          "text": "۱۰ واحد",
+          "x": 364,
+          "y": 650,
+          "size": 26,
+          "fill": "$color.ink"
+        },
+        {
+          "kind": "label",
+          "text": "دادهٔ فرضی",
+          "x": 270,
+          "y": 324,
+          "size": 38,
+          "fill": "$color.ink"
+        }
+      ]
+    }
+  ]
+}

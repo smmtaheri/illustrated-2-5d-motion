@@ -59,6 +59,8 @@ node engine/scripts/render_project.cjs \
 probe directory. The manifest describes what the engine consumed and rendered;
 it does not establish perceptual approval.
 
+Use a [creative profile](creative-profile.md) when reusing palette roles and settings.
+
 ## Coordinate and timing rules
 
 - The native baseline uses 540 × 960 design coordinates. Recipe `width` controls
@@ -142,14 +144,24 @@ revision. A tag-free semantic transcript may be derived for alignment, but must
 not silently replace the submitted input. A successful example establishes this
 project preference, not a provider/model ID or universal tag support.
 
-Keep the recording in the project input folder. Preserve words and natural
-pauses. Align a full recording to the authored timeline and declare the resulting
-WAV as the plan's narration asset. Update `audio.mode` to `"narrated"`,
-`audio.narration.required` to `true`, and its `language` and `asset_id` consistently
-with the project language and declared audio asset. Set
-`audio.requested_silent` to `false` and clear `audio.pending_user_narration`
-only after that recording is actually bound. Keep screen copy separate.
-Do not ship a handoff plan still marked as pending narration.
+Keep the original recording and exact submitted copy in the project. Align the
+separate WAV to the film clock using the actual spoken phrases and pauses. Bind
+the aligned PCM WAV when compiling to a fresh directory:
+
+```bash
+python3 engine/scripts/compile_scenario.py \
+  --recipe projects/my-film/recipe.json --out projects/my-film/compiled-v002 \
+  --narration projects/my-film/aligned-narration.wav
+```
+
+The option promotes a narrated or pending user-voice recipe to a ready
+narration plan, including on repeated compiles with the same option. It copies
+the WAV into the compiled project, checks its length against the film and
+records the audio and compiled speech-script hashes. The editor supplies
+alignment. Keep the original TTS input or recording instructions as a separate
+source when they differ from the compiled speech script. The legacy narrated
+recipe with a separately installed `narration.wav` still works. For a compile
+intentionally waiting on the recording, omit the option.
 
 If using separate takes, `engine/scripts/assemble_narration.py` accepts
 `--plan`, `--takes` and `--out`. Its plan requires spoken `narration` on each beat;

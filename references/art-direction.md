@@ -1,30 +1,5 @@
 # Art direction for illustrated 2.5D motion
 
-## Cloud formation as a visible process
-
-When a story explains cloud formation, use
-[`cloud-formation-v1.1.json`](../engine/assets/weather/cloud-formation-v1.1.json)
-as a role map, not a fixed storyboard. Choose one physically valid lift pathway
-for the episode and state that it is an example. A surface source can establish
-moisture; moving air transports it; terrain, convection or a front can lift it.
-As the air rises and expands, show cooling. At saturation, show vapor
-condensing on small airborne particles into liquid droplets or ice, as the
-episode's conditions support. The cloud becomes visible as an aggregation of
-many small particles, not as opaque steam.
-
-Give each stage a different visual job: environmental context, an airflow or
-cross-section, an uncluttered explanatory view, a close microphysical view, and
-a return to the larger environment. A cut into a void can clarify pressure or
-particle scale, but preserve palette, light and material. Use independently
-moving flow strands, parcel/pressure response, nucleation particles and cloud
-lobes where they help explain the cause. The lobe assembly should have staged
-entries and overlap; inflating one outline alone is not enough. Keep instruments
-without unsupported numeric readings, avoid implying that all cloud water is
-liquid, and label a scientific diagram as symbolic only when viewers otherwise
-could read its scale literally.
-
-Use this before choosing assets or arranging shots; adapt to the current brief.
-
 ## Design an explanatory void
 
 When the brief calls for a dedicated scientific void, stage each scientific
@@ -194,6 +169,14 @@ each point uses the same local coordinate space as `avoid`. Import it from
 `engine.scripts.guide_arrow`. Set color, width, timing and clearance for the
 actual project, and append the returned layers to the appropriate shot.
 
+When revising a scene after an arrow is rejected, inspect every use of that
+same arrow helper in the active recipe, including inherited scene functions;
+replacing one visible instance does not fix the others. Classify each use by
+its actual role, replace the rejected family where applicable with a suitable
+shared primitive, and inspect its tip, path and clearance at phone size while
+the shot plays. Record which uses remain unchanged and why. A shared helper or
+a passing geometry check alone is not proof of visual acceptance.
+
 ## Keep close particle views readable
 
 Choose the material cues before arranging the field. For a liquid droplet, keep
@@ -218,14 +201,6 @@ reveal new crystal structure starting at that surface. Use a fixed chamber
 boundary when showing a material balance, and make the retained material and
 each depicted loss distinguishable. At the final scale, connect falling
 particles to a readable ground surface with varied contact times and sizes.
-
-When revising a scene after an arrow is rejected, inspect every use of that
-same arrow helper in the active recipe, including inherited scene functions;
-replacing one visible instance does not fix the others. Classify each use by
-its actual role, replace the rejected family where applicable with a suitable
-shared primitive, and inspect its tip, path and clearance at phone size while
-the shot plays. Record which uses remain unchanged and why. A shared helper or
-a passing geometry check alone is not proof of visual acceptance.
 
 ## Maintain continuity and readable scale
 
@@ -365,3 +340,24 @@ support layout, type and material inspection; they cannot prove smooth movement
 or a good mix. Record technical checks separately from visual preference and
 listening. Correct a demonstrated problem, keep one improvement goal per project,
 and preserve accepted strengths rather than chasing an arbitrary average score.
+
+## Plan the sequence and its proof
+
+Record each shot's stable ID, linked beat, new visible fact, focal actor, starting
+state, event and result. Identify the selected asset/version, caption if needed
+and where the next cut takes the eye. Pair these notes with one readable frame per
+shot and a short proof of the decisive action when motion is part of the approval.
+Keep the executable recipe and preview IDs paired. When a project uses a custom
+builder, record its paths, effective inputs and produced shot IDs in the handoff.
+
+Choose a push-in to reveal a hidden relation, a pullback to reveal extent, or a
+tracked view to follow a moving cause. Keep near and far layers independent for
+parallax. Use a fixed comparison view when differences are already subtle.
+Introduce a cutaway with a recognizable spatial anchor. Treat a full orbit or a
+true depth-of-field shift as a separate capability to demonstrate on a probe.
+
+Run the shots in sequence to locate the quick setup, the time the viewer needs
+to read a mechanism, and the beat for seeing the result. Inspect the first cut
+and decisive result with headings hidden when the visual should stand alone.
+Then check the whole rhythm with the actual audio. A useful hold earns its time
+by allowing a reading, comparison, reaction or result.

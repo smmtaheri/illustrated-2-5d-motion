@@ -53,12 +53,20 @@ async function main(){
  if(!Number.isFinite(start)||!Number.isFinite(seconds)||start<0||seconds<=0||start+seconds>project.duration+1e-6)throw new Error('Invalid project range.');
  const visible=project.plan.shots.filter(s=>s.start<start+seconds&&s.end>start);
  if(opt.probe&&(seconds>5+1e-8||visible.length>3))throw new Error('Probe budget: at most 5 seconds and 3 shots.');
- const out=path.resolve(opt.out);fs.mkdirSync(path.join(out,'frames'),{recursive:true});
+ const out=path.resolve(opt.out);
+ fs.mkdirSync(path.dirname(out),{recursive:true});
+ // Reserve the destination in one operation, including when two renders race.
+ try { fs.mkdirSync(out); }
+ catch(err) {
+  if(err.code==='EEXIST') throw new Error('Output already exists. Choose a fresh delivery or preview directory.');
+  throw err;
+ }
+ fs.mkdirSync(path.join(out,'frames'));
  const picks=visible.flatMap(s=>{const a=Math.max(s.start,start),b=Math.min(s.end,start+seconds);return[{shot:s.id,phase:'first',time:a},{shot:s.id,phase:'middle',time:(a+b)/2},{shot:s.id,phase:'result',time:Math.max(a,b-1/project.fps)}];});
  const samples=await sheet(project,picks,path.join(out,'storyboard.jpg'),renderOptions);
  const startFrame=Math.round(start*project.fps),count=Math.round(seconds*project.fps),video=path.join(out,'picture.mp4');
  if(!opt['storyboard-only']){
-  const ff=spawn('ffmpeg',['-nostdin','-hide_banner','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgba','-video_size',`${project.width}x${project.height}`,'-framerate',String(project.fps),'-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',video],{stdio:['pipe','ignore','pipe']});
+  const ff=spawn('ffmpeg',['-nostdin','-hide_banner','-loglevel','error','-n','-f','rawvideo','-pixel_format','rgba','-video_size',`${project.width}x${project.height}`,'-framerate',String(project.fps),'-i','pipe:0','-an','-c:v','libx264','-preset','veryfast','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',video],{stdio:['pipe','ignore','pipe']});
   let errors='',pipeError;ff.stderr.on('data',d=>errors+=d);ff.stdin.on('error',e=>pipeError=e);const closed=once(ff,'close');
   for(let n=0;n<count;n++){if(pipeError)throw pipeError;const data=project.renderFrame(startFrame+n,renderOptions).data();if(!ff.stdin.write(data))await once(ff.stdin,'drain');}
   ff.stdin.end();const [code]=await closed;if(code)throw new Error(`Encoder failed: ${errors}`);

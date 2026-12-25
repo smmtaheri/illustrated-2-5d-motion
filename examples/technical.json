@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "Technical drawing",
+  "preferences": {
+    "camera": "Locked comparison at identical scale",
+    "voice": "Optional clean spoken lines",
+    "material": "Soft matte edges with high contrast"
+  },
+  "colors": {
+    "background": "#EEE0C6",
+    "frame": "#CCC2AE",
+    "ink": "#283746",
+    "signal": "#AA4824",
+    "ghost": "#E0D3BB"
+  },
+  "language": {
+    "overall": "en"
+  },
+  "typography": {
+    "regular": "LiberationSans-Regular.ttf",
+    "bold": "LiberationSans-Bold.ttf",
+    "licenses": [
+      "LICENSE-Liberation.txt"
+    ]
+  },
+  "audio": {
+    "mode": "silent"
+  },
+  "ending": "none"
+}

@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unicodedata
 import wave
+from creative_profile import resolve_profile
 from voice_handoff import write_voice_handoff
 from reference_style import (PROFILE, PROFILES, REFERENCE_ANCHOR, ROLES_PATH, WEATHER_KINDS)
 
@@ -39,7 +40,7 @@ PERSIAN_DISPLAY_MARKS = {
 }
 PERSIAN_DISPLAY_MARKS.update(str.maketrans("", "", "\ufe70\ufe71\ufe72\ufe74\ufe76\ufe77\ufe78\ufe79\ufe7a\ufe7b\ufe7c\ufe7d\ufe7e\ufe7f"))
 RUNTIME = [
-    "compile_scenario.py", "voice_handoff.py", "recipe_parts.py", "reference_style.py", "weather_parts.cjs", "reference_weather.cjs",
+    "compile_scenario.py", "creative_profile.py", "voice_handoff.py", "recipe_parts.py", "reference_style.py", "weather_parts.cjs", "reference_weather.cjs",
     "font_runtime.cjs", "scenario_stage.cjs", "thermal_flow.cjs", "thermal_mechanisms.cjs", "paraglider_rig.cjs", "type_motion.cjs", "scene_runtime.cjs", "motion_kit.cjs", "render_project.cjs",
     "check_project.py", "review_video.py", "audio_timeline.py", "reference_audio_contract.py",
     "assemble_narration.py", "resolve_events.py",
@@ -323,7 +324,32 @@ def check_required_elements(shot, objects, actors):
             required(actors.get(key), f"{shot['id']}: {key!r} must change independently.")
 
 
-def compile_recipe(recipe, source, out):
+def bind_narration(source, voice_script, out, film_seconds):
+    required(source.is_file(), f"Narration file missing: {source}")
+    target = out/"narration.wav"
+    shutil.copyfile(source, target)
+    try:
+        with wave.open(str(target), "rb") as reader:
+            seconds = reader.getnframes()/reader.getframerate()
+    except (wave.Error, EOFError) as error:
+        raise ValueError("Supply the aligned recording as a PCM WAV.") from error
+    required(0 < seconds <= film_seconds + 1e-8,
+             f"Narration is {seconds:.3f}s for a {film_seconds:.3f}s film. Retiming is needed before encoding.")
+    def digest(path):
+        with path.open("rb") as stream:
+            digest = hashlib.sha256()
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+            return digest.hexdigest()
+    dump(out/"narration-binding.json", {
+        "audio": target.name, "audio_sha256": digest(target),
+        "script": voice_script.name, "script_sha256": digest(voice_script),
+        "seconds": seconds, "alignment": "supplied by caller",
+    })
+
+
+def compile_recipe(recipe, source, out, narration_source=None):
+    recipe, profile_proof = resolve_profile(recipe, source)
     fps = frame_count(recipe.get("fps", 30), "fps")
     width = frame_count(recipe.get("width", 1080), "width")
     required(width % 18 == 0, "Width must be divisible by 18 for even 9:16 output.")
@@ -345,7 +371,11 @@ def compile_recipe(recipe, source, out):
                   "material_family": custom_anchor["material_family"]}
     requested_audio = recipe.get("audio", {})
     mode = requested_audio.get("mode", "narrated")
-    human_voice = requested_audio.get("voice_delivery") == "user"
+    human_voice = requested_audio.get("voice_delivery") == "user" and narration_source is None
+    if narration_source is not None:
+        required(mode == "narrated" or (mode == "sound_only" and requested_audio.get("voice_delivery") == "user"),
+                 "Narration requires a narrated recipe or a pending user-voice recipe.")
+        mode = "narrated"
     if human_voice:
         required(mode != "silent", "User voice handoff needs a sound_only or narrated picture plan.")
         mode = "sound_only"
@@ -611,7 +641,10 @@ def compile_recipe(recipe, source, out):
         lang = settings["resolved"]["narration"]
         narration.update(language=lang,asset_id="narration")
         assets["narration"] = {"id":"narration","path":"narration.wav","kind":"audio","language":lang}
-        dump(out/"voice-script.json",{"language":lang,"beats":script})
+        voice_script = out/"voice-script.json"
+        dump(voice_script, {"language":lang,"beats":script})
+        if narration_source is not None:
+            bind_narration(narration_source, voice_script, out, total/fps)
     reviews = {key:{"status":"unreviewed","evidence_paths":[]} for key in ("art","style","motion","audio")}
     if mode == "silent":
         reviews["audio"] = {"status":"not_applicable","rationale":"Requested silent animation.","evidence_paths":[]}
@@ -651,6 +684,12 @@ def compile_recipe(recipe, source, out):
         scenes = strip_persian_display_marks(scenes)
         plan["project"]["title"] = strip_persian_display_marks(plan["project"]["title"])
     dump(out/"scenes.json", scenes)
+    if profile_proof is not None:
+        profile_proof.update(language=settings["resolved"], audio={
+            "mode": mode, "music": music is not None, "bed": bool(requested_audio.get("bed")),
+            "mix_target_lufs": plan["audio"]["mix_target_lufs"],
+        }, shot_ids=[shot["id"] for shot in shots])
+        dump(out/"applied-profile.json", profile_proof)
     dump(out/"plan.json",plan)
     dump(out/"package.json",{"private":True,"dependencies":{"@napi-rs/canvas":"0.1.100"}})
     subprocess.run([sys.executable,str(out/"scripts/check_project.py"),str(out/"plan.json"),"--mode","final"],
@@ -662,6 +701,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--recipe", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--profile", help="Override the creative profile with a JSON path relative to the recipe.")
+    parser.add_argument("--narration", type=Path, help="Aligned PCM WAV to bind to the compiled narration timeline.")
     parser.add_argument("--reference-style", action="store_true")
     args = parser.parse_args()
     recipe = args.recipe.resolve()
@@ -672,9 +713,11 @@ def main():
         project = Path(temp)/"project"
         project.mkdir()
         data = json.loads(recipe.read_text(encoding="utf-8"))
+        if args.profile is not None:
+            data["creative_profile"] = args.profile
         if args.reference_style:
             data.setdefault("style_profile", PROFILE)
-        report = compile_recipe(data, recipe.parent, project)
+        report = compile_recipe(data, recipe.parent, project, args.narration)
         project.rename(target)
     print(json.dumps({"plan":str(target/"plan.json"),**report},ensure_ascii=False))
 
