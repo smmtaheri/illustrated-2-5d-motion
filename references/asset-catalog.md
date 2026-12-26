@@ -5,7 +5,7 @@
 | Editable silhouette or moving part | `shape` with matte material, layered `group` or `instance` | Readable contour, consistent lighting, pivot/contact, before and after |
 | One or more instruments | `gauge`, `thermometer`, custom shape + pointer on a shared event | Unit and interval, correct response to the represented event |
 | Section, range or flow | Clipped group, `volume`, event-driven path or [guide arrow](art-direction.md#design-explanatory-arrows) | Visible boundary, source and destination, text clearance |
-| Map, graph or timed sequence | Shapes, exact data, labels and repeated instances | Data and legend agree, units and time readable, true versus schematic clear |
+| Map, graph or timed sequence | Shapes, exact data, labels and [chart helpers](weather.md#reading-maps-and-comparing-accumulations) | Data, palette, time window and labels agree |
 | Character, setting or product insert | Caller illustration or native shapes | Compare with a role-matched reference in the actual frame |
 | Weather components | [Optional weather example](weather.md) | Correct material cues and meaningful change for this subject |
 

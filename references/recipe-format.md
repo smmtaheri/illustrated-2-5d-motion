@@ -198,12 +198,30 @@ speech intelligibility. A project may substitute a properly sourced sound.
 
 ## Background music and mixing
 
-Keep the project's music identity in its style sheet: primary track and version,
-related alternatives and when they fit, intended timbre/energy, and any quiet
-intervals. An established default can be reused without choosing a new track
-for every episode. Another brand may choose a different family or no music.
+Record the project's music strategy in its style sheet. A project may reuse an
+approved track family, commission a fresh cue for each episode, or leave scenes
+without music. For music chosen per episode, use the action and narration to
+choose pulse, rhythmic density, instrumentation and energy. Describe the hook,
+the main reveal or comparison, the time the audience needs to read the result,
+and the ending. Anchor a few meaningful musical changes to those events.
+Leave breathing room near dense narration. A steady pulse, a sparse texture,
+or intentional silence can each support a different subject.
+
+For a reference marked inspiration-only, describe broad traits such as pulse,
+density, texture, and dynamic movement. Keep its audio out of the mix and
+out of generation inputs. If a batch of tracks is supplied for review, record
+file coverage, observed traits, and an actionable use per track or group.
+Distinguish direct listening from catalog descriptions and local signal
+measurements. Record any missing source files or listening capability.
+
 Prefer unobtrusive instrumental material under speech unless the brief requests
-otherwise. Keep music separate from narration, ambience and event SFX.
+otherwise. Create original music with the established composition workflow. Use
+Sound by default when available. Keep music separate from narration, ambience
+and event SFX. When the intended cue cannot be brought into the project, record
+the track actually used and review it with the edited voice. Keep a continuous
+music envelope across cuts and check for abrupt level drops after export.
+Place a sharp end-card effect on its visible state change and give the last
+spoken word room when the timing allows.
 
 For each selected track, record its asset ID/version, source, checksum and usage
 rights in the project's existing asset records. Keep project music outside this

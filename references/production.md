@@ -93,15 +93,13 @@ Preserve the exact submitted TTS input, including tags, for text/audio provenanc
 An end card is optional and project-specific; time its arrival to the invitation
 and finish after necessary speech/logo/click events, without an arbitrary tail.
 
-When background music is requested or established by the project, record its
-audio identity in the project style sheet: a default track, a small related set
-of alternatives, selection reasons and any intentional quiet intervals. Reuse
-that family across episodes; keep its actual tracks and brand choices in the
-project. Keep narration, music, environmental ambience and event SFX separate.
-Read [background music and mixing](recipe-format.md#background-music-and-mixing)
-for the supported cue/envelope path. Preserve intelligible speech, unobtrusive
-loops and the ending's clock. A skill-only update does not select a track,
-generate audio or establish listening acceptance.
+When background music is requested or established by the project, record the
+project strategy and the episode's choice. For a cue tailored to the episode,
+plan its pulse and density around the actual narration and the moments that
+carry the story. Record what you learned from references and how you reviewed
+them. Read [background music and mixing](recipe-format.md#background-music-and-mixing)
+for arranging, screening, and mixing a cue. A skill-only update does not produce
+audio or establish listening acceptance.
 
 Choose sound by its role in the story: pulse for motion, quiet around a
 delicate comparison, ambience for space, or a cue for a decisive contact.
