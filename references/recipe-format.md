@@ -218,7 +218,11 @@ Prefer unobtrusive instrumental material under speech unless the brief requests
 otherwise. Create original music with the established composition workflow. Use
 Sound by default when available. Keep music separate from narration, ambience
 and event SFX. When the intended cue cannot be brought into the project, record
-the track actually used and review it with the edited voice. Keep a continuous
+the track actually used and review it with the edited voice. Base the music
+brief on the bound edit clock. Note the entrance, changes in energy, and
+resolution by story event, then time fades and prominent effects to the final
+playback. When a generator supplies a private continuation file, keep it with
+the source audio in the episode workspace. Keep a continuous
 music envelope across cuts and check for abrupt level drops after export.
 Place a sharp end-card effect on its visible state change and give the last
 spoken word room when the timing allows.

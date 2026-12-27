@@ -138,6 +138,21 @@ and units when they are needed to read the result. If you show a real chart
 beside an exercise, preserve its original scales, credit its source and
 identify the exercise data on screen.
 
+When a line names a place or refers back to “here,” put a readable name or
+locator on the same geographic feature at that moment. Start wide enough to
+establish context, then keep the landmark and direction identifiable as the
+view closes in. For a comparison, return to the same orientation and scale
+when those are needed to see the change. Use verified geography and label the
+schematic layer separately when it could be read as observed or forecast data.
+
+A physical analogy can sit directly over the part of a map or diagram whose
+behavior it explains. Give the prop and the process separate jobs. For example,
+show a fan beside the source region, draw the moving air toward its destination,
+then recede the fan as the affected material moves. Use different visual
+encodings for the two flows. When comparing faster and slower states, derive
+prop motion and the corresponding flow from one clock. Preserve legible labels
+and reveal the effect on the actual system in the same or following shot.
+
 ## Design explanatory arrows
 
 An arrow must express a specific direction, transfer or connection; first place
@@ -300,6 +315,12 @@ is unclear, try a few frames earlier and later in a short local animatic.
 When testing a directional reveal, check that its leading edge guides the eye
 toward the new information. Confirm the choice on the voiced timeline at
 normal speed.
+At the opening, connect the first spoken claim or question to a visible change
+or recognizable subject. If the story later uses an object as a clue, reveal it
+on the phrase that gives it a role. In close view or at phone width, check
+whether a new viewer can identify the object from its shape, how it is held and
+what it does. Showing its parts in isolation can make the clue harder to read.
+
 Review the storyboard in sequence without relying on narration or headings to
 hide repeated information/layouts, unexplained scale changes or accidental
 state resets. Keep useful reading holds and purposeful returns when the result

@@ -29,7 +29,9 @@ Start a production with a single audience takeaway and the facts that support it
 Keep spoken words, screen copy and production notes distinct. Show what changes
 independently in each explanatory shot. Use stable IDs across storyboard and
 recipe, align a shared event to visible action and sound, and check important cuts
-on both sides at viewing size. Match the user's chosen level of detail.
+on both sides at viewing size. When the story depends on place or direction,
+show the location or relationship when the narration first refers to it. Match
+the user's chosen level of detail.
 
 The native recipe uses Python, Node/Canvas and FFmpeg and defaults to portrait
 9:16. Planning and writing work with plain text. Rendering and actual image/audio
