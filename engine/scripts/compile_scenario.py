@@ -41,7 +41,7 @@ PERSIAN_DISPLAY_MARKS = {
 PERSIAN_DISPLAY_MARKS.update(str.maketrans("", "", "\ufe70\ufe71\ufe72\ufe74\ufe76\ufe77\ufe78\ufe79\ufe7a\ufe7b\ufe7c\ufe7d\ufe7e\ufe7f"))
 RUNTIME = [
     "compile_scenario.py", "creative_profile.py", "voice_handoff.py", "recipe_parts.py", "reference_style.py", "weather_parts.cjs", "reference_weather.cjs",
-    "font_runtime.cjs", "scenario_stage.cjs", "thermal_flow.cjs", "thermal_mechanisms.cjs", "paraglider_rig.cjs", "type_motion.cjs", "scene_runtime.cjs", "motion_kit.cjs", "render_project.cjs",
+    "font_runtime.cjs", "scenario_stage.cjs", "thermal_flow.cjs", "thermal_mechanisms.cjs", "paraglider_rig.cjs", "type_motion.cjs", "scene_runtime.cjs", "motion_kit.cjs", "render_project.cjs", "watermark.cjs",
     "check_project.py", "review_video.py", "audio_timeline.py", "reference_audio_contract.py",
     "assemble_narration.py", "resolve_events.py",
     "audit_mix.py", "music_bus.py",
@@ -385,6 +385,10 @@ def compile_recipe(recipe, source, out, narration_source=None):
     objects = recipe.get("objects", {})
     raw_shots = recipe["shots"]
     required(isinstance(raw_shots, list) and raw_shots, "Declare at least one shot.")
+    watermark = recipe.get("watermark")
+    if watermark is not None:
+        required(isinstance(watermark, dict), "watermark must be an object.")
+    mark_id = watermark.get("asset_id") if watermark is not None else None
     assets, imported, art_reviews = {}, {}, {}
     for asset in recipe.get("assets", []):
         key = identifier(asset["id"])
@@ -398,7 +402,7 @@ def compile_recipe(recipe, source, out, narration_source=None):
         allowed = {".png", ".jpg", ".jpeg", ".webp", ".svg"} if kind != "audio" else {".wav"}
         required(file.suffix.lower() in allowed, f"Unsupported file type for {key}")
         imported[key] = (file, kind)
-        if profile == PROFILE and kind != "audio":
+        if profile == PROFILE and kind != "audio" and key != mark_id:
             review = asset.get("reference_review", {})
             proof = (source / review.get("comparison", "")).resolve()
             required(proof.is_file() and proof.suffix.lower() in (".png", ".jpg", ".jpeg")
@@ -445,6 +449,16 @@ def compile_recipe(recipe, source, out, narration_source=None):
                                    style_lineage={"anchor_id":anchor["id"],"source_asset_ids":[]})
         return key
 
+    if watermark is not None:
+        required(isinstance(mark_id, str) and mark_id in image_ids, "watermark.asset_id must name an imported image.")
+        placement = watermark.get("shot_anchors", {})
+        anchors = {"top-left", "top-right", "bottom-left", "bottom-right"}
+        required(isinstance(placement, dict) and all(shot in clocks and isinstance(value, str) and value in anchors
+                 for shot, value in placement.items()), "Invalid watermark.shot_anchors.")
+        anchor_choice = watermark.get("anchor", "top-left")
+        required(isinstance(anchor_choice, str) and anchor_choice in anchors, "Invalid watermark.anchor.")
+        use_asset(mark_id)
+
     def sound(name):
         if name in audio_paths:
             return audio_paths[name]
@@ -469,6 +483,7 @@ def compile_recipe(recipe, source, out, narration_source=None):
         shot_id = shot["id"]
         first, last = clocks[shot_id]
         images, actors, typed, _ = inspect_layers(shot["layers"], objects, image_ids, event_frames, profile=profile)
+        required(mark_id not in images, "Use a separate asset ID to display the watermark illustration inside a scene.")
         check_required_elements(shot, objects, actors)
         uses_paraglider = uses_wing(shot["layers"], objects)
         uses_thermal_mechanism = uses_mechanism(shot["layers"], objects)
@@ -590,6 +605,8 @@ def compile_recipe(recipe, source, out, narration_source=None):
     assets["house-materials"] = {"id":"house-materials","path":MATERIALS_PATH,"kind":"diagram"}
     for shot in shots:
         shot["asset_ids"].append("house-materials")
+        if watermark is not None:
+            shot["asset_ids"].append(mark_id)
     if any("paraglider-rig" in shot["asset_ids"] for shot in shots):
         assets["paraglider-rig"] = {"id":"paraglider-rig","path":"scripts/paraglider_rig.cjs","kind":"diagram"}
     if any("type-motion" in shot["asset_ids"] for shot in shots):
@@ -657,6 +674,8 @@ def compile_recipe(recipe, source, out, narration_source=None):
                  "mix_target_lufs":requested_audio.get("mix_target_lufs",-14.2)},
         "reviews":reviews,
     }
+    if watermark is not None:
+        plan["watermark"] = watermark
     if music:
         plan["audio"]["music"] = music
     if profile is not None:

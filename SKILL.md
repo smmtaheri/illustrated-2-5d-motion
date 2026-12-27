@@ -9,6 +9,8 @@ Create readable films from layered illustration, independent object action and
 deliberate staging. Use the user's subject, taste, language and brand choices.
 Keep project files, original audio and versioned deliverables in the caller's
 workspace. Borrow specific traits from references and record their roles.
+For a project with an on-screen credit, use the [watermark overlay](references/recipe-format.md#persistent-on-screen-credit)
+and check its position against the finished framing.
 
 | Requested output | Read next | Deliver |
 | --- | --- | --- |

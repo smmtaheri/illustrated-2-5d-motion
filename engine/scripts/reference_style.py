@@ -78,9 +78,10 @@ def check_reference_plan(plan, base, atlas):
     assets = {asset["id"]: asset for asset in plan["assets"]}
     roles = json.loads((base / ROLES_PATH).read_text())["roles"]
     reviews = plan.get("illustration_reviews", {})
+    credit_id = (plan.get("watermark") or {}).get("asset_id")
     image_ids = set()
     for key, asset in assets.items():
-        if Path(asset["path"]).suffix.lower() not in IMAGE_FORMATS:
+        if key == credit_id or Path(asset["path"]).suffix.lower() not in IMAGE_FORMATS:
             continue
         digest = hashlib.sha256((base / asset["path"]).read_bytes()).hexdigest()
         review = reviews.get(key, {})

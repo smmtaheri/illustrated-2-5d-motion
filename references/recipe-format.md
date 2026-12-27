@@ -126,6 +126,39 @@ comparison. Exact fonts are selected by bundled filenames using
 `typography:{regular,bold,licenses}`. Add a new font to the font registry and
 include its license before selecting it; do not rely on a system font alias.
 
+## Persistent on-screen credit
+
+When the project calls for attribution throughout the video, import its mark
+as an illustration with a transparent background and add a top-level
+`watermark`. Its screen position stays independent of cameras and transitions.
+The same configuration is used for storyboards, probes and the full encode.
+
+```json
+{
+  "assets": [{"id": "screen-credit", "kind": "illustration", "path": "art/credit.png"}],
+  "watermark": {
+    "asset_id": "screen-credit",
+    "anchor": "top-left",
+    "width": 0.20,
+    "opacity": 0.95,
+    "inset_x": 0.07,
+    "inset_top": 0.045,
+    "inset_bottom": 0.17,
+    "shot_anchors": {"map-result": "bottom-left"}
+  }
+}
+```
+
+Omit fields to use the shown defaults and omit the watermark entirely for a
+project that has no persistent credit. The four corner anchors use fractions
+of the encoded frame for insets. Set a shot override by the actual shot ID.
+Check the mark at phone width over light and dark imagery. Keep it apart from
+the platform controls, title, diagram and actor's action. Change corners on
+a planned cut when that gives better clearance. Include a short readable
+handle if the mark alone would be hard to identify. Persistent credit makes
+removing a closing card insufficient to strip the credit. Reframing or image
+edits can still remove it.
+
 ## Supplied narration
 
 For copy preparation with a pending user recording, set

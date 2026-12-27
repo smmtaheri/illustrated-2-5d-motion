@@ -157,6 +157,7 @@ async function createProject(planFile,options={}){
  }
  fontRuntime.projectDefaults(new Set([...fonts.values()].map(f=>f.family)));
  const image=id=>{if(!images.has(id))throw new Error(`Missing image ${id}`);consumed.set(id,assets.get(id).file);return images.get(id);};
+ const paintWatermark=require('./watermark.cjs').createWatermark(plan.watermark,image,plan.shots.map(s=>s.id));
  const datum=id=>{if(!data.has(id))throw new Error(`Missing data ${id}`);consumed.set(id,assets.get(id).file);return data.get(id);};
  const component=id=>{
   const asset=assets.get(id);if(!asset||!/[.](c?js)$/i.test(asset.file))throw new Error(`Missing component ${id}`);
@@ -265,6 +266,7 @@ async function createProject(planFile,options={}){
    else {draw(layers[0]);draw(layers[1],q);}
   }
   ctx=outputCtx;
+  paintWatermark(canvas,shot.id);
   return canvas;
  }
  return {plan,base,fps,width,height,canvas,renderFrame,eventTime,assets,images,consumed,fontRegistry:fontRuntime.snapshot,totalFrames:Math.round(config.duration_seconds*fps),duration:config.duration_seconds};
