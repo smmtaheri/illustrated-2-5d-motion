@@ -111,7 +111,71 @@ def main():
         cropped = json.loads((folder/"crop.audio.json").read_text())
         assert cropped["music_bus"]["gain_keys"] == mixed_report["music_bus"]["gain_keys"]
         assert [t for t in cropped["tracks"] if t["id"] == "click"][0]["probe_start"] == .25
+        # A quieter input score needs more gain for the same relative level.
+        plan["audio"]["music"] = {"asset_id": "music", "balance": {}}
+        expected = deepcopy(plan)
+        normalized = validate_music(plan["audio"]["music"], 4)
+        assert validate_music(normalized, 4) == normalized and "gain_db" not in normalized
+        measured = []
+        for i, level in enumerate((.3, .03)):
+            write_tone(folder/"music.wav", 180, [(0, 1)], seconds=1, amplitude=level)
+            spec.write_text(json.dumps(plan))
+            out = folder/f"balanced{i}.m4a"
+            run([sys.executable, str(mixer.resolve()), "--plan", str(spec), "--audio-only",
+                 "--out", str(out), "--seconds", "4", "--probe"])
+            data = decode(out.with_suffix(".mix.wav"))
+            bus = json.loads(out.with_suffix(".audio.json").read_text())["music_bus"]
+            audit = bus["balance"]
+            assert audit["outside_tolerance"] == 0 and abs(audit["median_gap_db"]-16) < .1, audit
+            assert not bus["listening_performed"] and not bus["perceptual_approval"]
+            speech_music = amplitude(data, .6, 1, 180)
+            ratio = 20*math.log10(amplitude(data, .6, 1, 440)/speech_music)
+            assert abs(ratio-16) < 1 and abs(ratio-measured[0] if measured else 0) < .25, ratio
+            measured.append(round(ratio, 2))
+            assert abs(20*math.log10(amplitude(data, 1.59, 1.69, 180)/speech_music)-3) < .5
+            assert abs(20*math.log10(amplitude(data, 1.77, 1.83, 1400)/amplitude(data, .6, 1, 440))) < .8
+            assert abs(20*math.log10(amplitude(data, 2.6, 3, 180)/speech_music)) < .5
+        assert plan == expected
+        # A short break within a word is held. A longer pause can start its
+        # recovery before the release time has elapsed. Test narration offset.
+        write_tone(folder/"voice.wav", 440, [(0,.5),(.58,1),(1.24,2.1),(2.7,3.8)])
+        plan["audio"]["narration"]["start"] = .1
+        plan["audio"]["music"]["quiet_intervals"] = [[2.4,2.55]]
+        plan["audio"]["music"]["balance"]["sections"] = [{"start": 2, "end": 4, "target_gap_db": 18}]
+        before = deepcopy(plan)
+        cue, report = music_cue(plan, folder)
+        assert before == plan
+        assert len(report["speech_intervals"]) == 3 and abs(report["speech_intervals"][0][0]-.1)<.001
+        assert gain_at(cue["gain_keys"], 1.26) > gain_at(cue["gain_keys"], 1.08)+.6
+        assert gain_at(cue["gain_keys"], 2.5) <= -79
+        assert report["balance"]["windows"][-1]["target_gap_db"] == 18
+        for bad in ({"gain_db": -10, "balance": {}}, {"balance": None}, {"balance": {"typo": 0}},
+                    {"balance": {"max_boost_db": True}}, {"balance": {"target_gap_db": float("inf")}},
+                    {"balance": {"sections": [{"start": 0, "end": 3, "target_gap_db": 12},
+                                              {"start": 2, "end": 4, "target_gap_db": 18}]}}):
+            try:
+                validate_music({"asset_id": "music", **bad}, 4)
+            except ValueError:
+                continue
+            raise AssertionError(f"Bad balance config accepted: {bad}")
+        # A nearly silent score should be flagged, not amplified without limit.
+        write_tone(folder/"music.wav", 180, [(0,4)], amplitude=.002)
+        cue, report = music_cue(plan, folder)
+        assert max(db for t, db in cue["gain_keys"]) <= 10
+        assert report["balance"]["outside_tolerance"] > 0
+        for bad in ("music", "voice", "unbound"):
+            if bad == "unbound":
+                plan["audio"]["narration"]["required"] = False
+            else:
+                write_tone(folder/(bad+".wav"), 440, [])
+            try:
+                music_cue(plan, folder)
+            except ValueError as exc:
+                assert "narration" in str(exc)
+                continue
+            raise AssertionError("Silent or unbound input incorrectly passed relative balancing")
         print(json.dumps({"status": "pass", "seconds_per_fixture": 4,
+                          "measured_gap_db_for_sources_20db_apart": measured,
                           "music_reduction_measured_db": round(reduction, 3),
                           "click_to_voice_level_difference_db": round(20*math.log10(click/voice), 3),
                           "checks": ["only music bus attenuated", "7dB speech reduction measured after real FFmpeg mix",

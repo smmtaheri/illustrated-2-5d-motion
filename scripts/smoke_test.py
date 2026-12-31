@@ -79,7 +79,25 @@ process.env.NODE_PATH=path.join(root,'node_modules');require('node:module').Modu
         persian = copy.deepcopy(recipe)
         persian["language"] = {"overall": "fa"}
         persian["typography"] = {"regular": "NotoSansArabic-Regular.ttf", "bold": "NotoSansArabic-Bold.ttf", "licenses": ["LICENSE-Noto.txt"]}
-        persian["audio"] = {"voice_delivery": "user"}
+        # A pending voice can carry a music brief. Calibration waits for binding.
+        score = folder / "test-tone.wav"
+        with wave.open(str(score), "wb") as audio:
+            audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(16000)
+            audio.writeframes(array("h", (round(2200 * math.sin(2*math.pi*220*i/16000))
+                                          for i in range(16000))).tobytes())
+        persian.setdefault("assets", []).append({"id": "test-tone", "kind": "audio", "path": str(score)})
+        persian["audio"] = {"voice_delivery": "user", "music": {"sound": "test-tone", "balance": {}}}
+        persian["audio"]["direction"] = {
+            "score": {"style": "light mechanism", "intent": "follow motion", "tempo": "steady",
+                      "instruments": "muted plucks", "peak_shot": "move-token", "ending": "release",
+                      "stages": [{"shot": "move-token", "feeling": "curious", "change": "one pulse",
+                                  "density": "sparse", "target_gap_db": 16}]},
+            "ambience": [{"sound": "air-bed-loop", "shot": "move-token", "cause": "air in the room",
+                          "perspective": "background", "gain_db": -35}],
+            "actions": [{"sound": "soft-tick", "shot": "move-token", "event": "midpoint",
+                         "cause": "crossing the center", "perspective": "near"}],
+        }
+        persian["shots"][0]["events"] = {"midpoint": 45}
         persian["shots"][0]["voice"] = "این قِطعِه حَرَکَت می‌کُنَد."
         persian["shots"][0]["title"] = {"lines": [["حَرَکَتِ قِطعِه"]]}
         pending = compile_case("pending-recording", persian)
@@ -123,9 +141,19 @@ process.env.NODE_PATH=path.join(root,'node_modules');require('node:module').Modu
             assert binding["audio_sha256"] == hashlib.sha256(recording.read_bytes()).hexdigest()
             ready_plans.append(plan)
         assert ready_plans[0] == ready_plans[1]
+        audio_plan = ready_plans[0]["audio"]
+        assert audio_plan["direction"]["score"]["stages"][0]["listening"] == "pending"
+        assert audio_plan["music"]["balance"]["sections"][0]["end"] == 3
+        environment, tap = audio_plan["cues"]
+        assert environment["loop"] and environment["gain_keys"][-1] == [3, -60]
+        assert tap["foreground"] and tap["start"] == 1.5
+        checks.append("scene-sound-direction")
         run(["node", str(ENGINE / "render_project.cjs"), "--plan", str(ready / "plan.json"),
              "--out", str(folder / "audio-probe"), "--probe", "--seconds", "1"])
         assert (folder / "audio-probe/final.mp4").is_file()
+        report = json.loads((folder / "audio-probe/final.audio.json").read_text())
+        assert report["music_bus"]["balance"]["outside_tolerance"] == 0
+        checks.append("music-balanced-after-voice-binding")
         too_long = folder / "too-long.wav"
         with wave.open(str(too_long), "wb") as audio:
             audio.setnchannels(1); audio.setsampwidth(2); audio.setframerate(rate)

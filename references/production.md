@@ -65,7 +65,9 @@ trajectory, state, attachment and contact through continuing views. Do not infer
 anchors from an approximate face or object center. Keep independent mechanism
 channels separate from whole-object/camera transforms.
 
-Plan a small sound map alongside the storyboard. Choose distinct ambience and
+For a series, use the project's [sound identity](creative-profile.md#sound-identity)
+to choose what to repeat and what to change. Plan [scene sound](recipe-format.md#scene-sound-direction)
+alongside the storyboard. Choose distinct ambience and
 action cues for visible events such as wind, snow friction, rain, filling or
 pouring when the scene calls for them. Design entrances, duration and exits on
 the same clock as the action and leave meaningful quiet around the hook. Reuse

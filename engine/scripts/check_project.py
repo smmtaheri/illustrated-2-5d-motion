@@ -496,6 +496,8 @@ class Validator:
             try:
                 validate_music(music, self.plan["project"]["duration_seconds"])
                 self.audio_asset(music.get("asset_id"), "audio.music.asset_id")
+                if "balance" in music and not required and not config.get("pending_user_narration"):
+                    self.issue("audio.music_balance", "audio.music", "Relative music balance requires narration.")
             except (ValueError, KeyError, TypeError) as exc:
                 self.issue("audio.music", "audio.music", str(exc))
             if mode == "silent" or narration.get("preserve_reference_mix"):

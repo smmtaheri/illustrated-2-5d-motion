@@ -217,6 +217,17 @@ only where the scene calls for it. Let fades and pauses serve the story and
 avoid adding cues automatically to every cut. A marked impact shares the same
 event clock as its visual action. Confirm the timings again against real voice.
 
+Build a project-local cue list by source, surface and listener distance.
+Record the file, version, origin, rights status, duration, usable onset,
+loopability and audition notes. When a reference is inspiration-only, listen
+for timing, perspective and density and create separate sounds from scratch.
+Try a soft and a firm contact for alternating steps, or an indoor and outdoor
+perspective on the same environment. Check consecutive cuts for unrelated
+actions that share one generic effect. Keep intentional motifs consistent
+and reserve any closing signature for its intended event. Check loop seams
+across two repetitions and align the audible contact to the visual event.
+Keep private recordings and generated takes in the project workspace.
+
 The optional files under `engine/assets/audio/` include `air-bed-loop.wav`,
 `distant-rain-loop.wav`, `wind-gust-v1.wav`, `snow-roll-v1.wav`,
 `water-fill-v1.wav` and `water-pour-v1.wav`. The four versioned cues are
@@ -228,6 +239,69 @@ audio asset before referencing it in a cue. This palette is optional and is
 not a recording of the real phenomenon. An untested candidate needs listening
 in the actual mix; peak and loudness checks cannot establish sound quality or
 speech intelligibility. A project may substitute a properly sourced sound.
+
+## Scene sound direction
+
+Build a small style guide inside the project. For each authorized reference,
+record the excerpt start and duration, the narrative job, audible pulse,
+density, instrumentation, useful change and risk to intelligibility. A quiet
+or ambiguous excerpt can stay unclassified. Review the last two productions
+for repeated openings, pacing and foreground instruments. Decide what to
+retain and what to change. Translate the choice into an independent brief.
+Keep reference tracks, melodies, artist names and private paths out of prompts.
+
+The compiler accepts optional `audio.direction`. This example is the value of
+that field. It assumes shots `approach`, `contact` and `end`, with the
+`touch` event declared on the contact shot and at least 16 frames in it.
+
+```json
+{
+  "score": {
+    "intent": "Let the listener anticipate when the parts meet",
+    "style": "quiet mechanical play",
+    "instruments": "muted strings and soft wood",
+    "tempo": "steady at about 90 BPM",
+    "peak_shot": "contact",
+    "ending": "let the last chord decay before the closing words",
+    "stages": [
+      {"shot":"approach","feeling":"expectation","density":"sparse","change":"start with soft plucks","target_gap_db":17},
+      {"shot":"contact","feeling":"surprise","density":"two layers","change":"add a short response","target_gap_db":15},
+      {"shot":"end","feeling":"calm","density":"one layer","change":"remove the pulse","target_gap_db":18}
+    ],
+    "rests": [{"shot":"contact","offset_frames":6,"frames":10,"reason":"space for the contact sound"}]
+  },
+  "ambience": [
+    {"shot":"approach","until":"end","sound":"air-bed-loop","gain_db":-22,"fade_seconds":0.2,
+     "cause":"open space","perspective":"background"}
+  ],
+  "actions": [
+    {"shot":"contact","event":"touch","sound":"soft-tick","sync":"sharp","gain_db":-12,
+     "cause":"two surfaces meet","perspective":"near left","stereo_pan":-0.15}
+  ]
+}
+```
+
+Use any subset of these three tracks. Score stages start on shot one and run
+in order up to the next start or the film end. Inspect the time-coded prompt
+in `plan.json` at `audio.direction.score.prompt` before commissioning music.
+The brief generates no audio. Once a music WAV is selected, optional narrated
+stage targets and rests populate the existing music balance and quiet intervals.
+Leave targets out for manual gain. Avoid declaring sections or rests twice.
+Recompile after timing edits, check the intended peak and listen through both
+sides of each change. Record what actually changed and when in the review.
+An expected change starts pending. Meter readings cannot verify orchestration.
+
+Each ambience row spans from the start of its shot until the start of the
+named shot, or the end if omitted. Use tested loops, in order without overlap,
+and omit the global bed. A continuous loop crosses cuts with a short fade
+at either end of its span. Each action plays once at its own shot event.
+Sharp events take foreground priority. Choose soft sync for a supporting sound.
+By default a shot cut ends the action. Give a soft action an explicit
+`frames` length to let its tail carry across a cut within the film. Use
+the available source length. This never repeats a one-shot effect.
+Use an existing sound key or a declared WAV ID. Cause and perspective guide
+the edit. Set gain and pan explicitly for the source and distance. Keep
+unrelated existing cues, and enter each action only once.
 
 ## Background music and mixing
 
@@ -296,7 +370,47 @@ pairs for deliberate silence; the helper adds short ramps around them. Do not
 use one asset as both music and ambience, add a second music cue, or layer music
 onto a preserved reference master. Omit `music` when it is not selected.
 
-At mix time, `music_bus.py` decodes the actually bound narration locally with
+For narrated films, replace the manual `gain_db` **and** the sample ducking
+settings above with a relative level target. For example, a project may choose
+the following music object for a stronger opening and softer exposition.
+
+```json
+{
+  "sound": "my-music-v001",
+  "balance": {
+    "target_gap_db": 16,
+    "tolerance_db": 3,
+    "sections": [
+      {"start": 0, "end": 3, "target_gap_db": 13},
+      {"start": 8, "end": 16, "target_gap_db": 18}
+    ]
+  }
+}
+```
+
+The gap is the voice level minus the music level in dB. A smaller value brings
+the score forward. Use `"balance": {}` for the starting defaults or choose a
+target for the project. Sections use ordered, non-overlapping absolute seconds
+inside the film. The engine allows a pending voice handoff, then measures both
+isolated tracks locally after binding. With no measurable overlap under speech
+it requests a source check or manual gain. Omitting `balance` retains the manual
+path. Omit the music object for an unscored film.
+
+The relative mode estimates stereo K-weighted energy over active speech in
+windows up to three seconds, sampled every second and at section centers.
+Fades, authored quiet intervals and foreground dips are excluded. The base
+gain moves at most 4 dB per second, with `max_boost_db` of 10 and `max_cut_db`
+of 36 by default. Gaps up to `min_pause_seconds` (0.14) stay joined. Longer
+pauses allow up to `ducking.reduction_db` (3) of recovery over
+`release_seconds` (0.32), returning to the speech level over `attack_seconds`
+(0.08) before the next line. Avoid a second ducking pass.
+
+Review `music_bus.balance.windows` in the mix report for time-stamped deviations
+and check `unmeasurable_music_centers_seconds` for missing or silent passages.
+The estimated gap describes the score and voice before mastering. Check the
+encoded mix separately for clarity, dynamics and final loudness.
+
+In manual mode, `music_bus.py` decodes the actually bound narration locally with
 FFmpeg. A 20 ms RMS envelope identifies active signal above `threshold_dbfs`,
 joins short gaps, and lowers **only music** by `reduction_db`; foreground event
 clocks can reduce music by `foreground_reduction_db` as well. Narration, SFX and

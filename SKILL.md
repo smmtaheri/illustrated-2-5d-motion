@@ -18,7 +18,7 @@ and check its position against the finished framing.
 | Visual scenario or storyboard | [Writing](references/writing.md), [Art direction](references/art-direction.md) | Shot IDs, new visible facts, before/action/result, cut intent, timed reads and representative frames as requested |
 | Still or animated asset | [Asset catalog](references/asset-catalog.md), [Art direction](references/art-direction.md) | Editable source and still or short proof of the requested action |
 | Style setup or reuse | [Creative profiles](references/creative-profile.md) | Reusable preferences, explicit project choices and marked inferences |
-| Sound direction or background music | [Background music and mixing](references/recipe-format.md#background-music-and-mixing) | A project-specific music brief, cue timing and listening evidence when available |
+| Sound direction or background music | [Sound identity](references/creative-profile.md#sound-identity), [scene sound direction](references/recipe-format.md#scene-sound-direction) and [mixing](references/recipe-format.md#background-music-and-mixing) | A project-local style guide, timed score brief, ambience across cuts, synchronized events and listening evidence when available |
 | Production, delivery or revision | [Production](references/production.md), [Recipe format](references/recipe-format.md) | The authorized version, with the input and evidence needed to continue |
 
 Keep the scope from the current request. A dialogue-only revision ends with

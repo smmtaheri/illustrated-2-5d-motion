@@ -50,3 +50,31 @@ path relative to the recipe to preview a different profile. This is a sample pro
   substituted colors, language, declared typography and sound mode. Inspect the
   rendered text and frames before claiming a brand or style match. Profile paths
   and entries are kept with the compiled project.
+
+## Sound identity
+
+For a series, record the audible features viewers should recognize and the
+choices that follow each story. For example, a workshop series might open with
+the same close, conversational voice. A delicate repair could use bare room
+tone and a soft click at contact. A fast assembly could carry an original
+percussive score that pauses at the decisive step.
+
+This optional fragment belongs inside a project's `preferences` object.
+
+```json
+{
+  "sound_identity": {
+    "keep": "Close narration with space around the first question",
+    "vary": "Opening sound, pulse, instrument and place of the musical peak",
+    "reserve": "One latch sound when the closing mark locks into place"
+  }
+}
+```
+
+These are authoring notes. Select the project's own assets and put times and
+levels in [scene sound direction](recipe-format.md#scene-sound-direction).
+Omit a closing cue when its action is absent. Leave silent projects silent.
+When comparing past films, label each observation as a plan, an excerpt with
+its time range, or playback of a specific mix. Check the first key phrase,
+densest explanation, main action and ending on the next authorized playback.
+Keep listening judgments open until that review.

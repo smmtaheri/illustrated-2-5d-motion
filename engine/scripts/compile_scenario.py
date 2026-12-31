@@ -13,6 +13,7 @@ import tempfile
 import unicodedata
 import wave
 from creative_profile import resolve_profile
+from sound_direction import direct, apply_direction
 from voice_handoff import write_voice_handoff
 from reference_style import (PROFILE, PROFILES, REFERENCE_ANCHOR, ROLES_PATH, WEATHER_KINDS)
 
@@ -350,6 +351,7 @@ def bind_narration(source, voice_script, out, film_seconds):
 
 def compile_recipe(recipe, source, out, narration_source=None):
     recipe, profile_proof = resolve_profile(recipe, source)
+    recipe = direct(recipe)
     fps = frame_count(recipe.get("fps", 30), "fps")
     width = frame_count(recipe.get("width", 1080), "width")
     required(width % 18 == 0, "Width must be divisible by 18 for even 9:16 output.")
@@ -649,6 +651,8 @@ def compile_recipe(recipe, source, out, narration_source=None):
         from music_bus import validate_music
         required(mode != "silent", "Silent projects cannot have music.")
         music = validate_music(requested_audio["music"], total/fps)
+        required("balance" not in music or mode == "narrated" or human_voice,
+                 "Relative music balance requires narration.")
         required(music.get("sound") != requested_audio.get("bed"), "A music track cannot also be the ambience bed.")
         required(not any(c.get("kind") == "music" for c in cues), "Duplicate music bus.")
         key, _ = sound(music.pop("sound"))
@@ -678,6 +682,7 @@ def compile_recipe(recipe, source, out, narration_source=None):
         plan["watermark"] = watermark
     if music:
         plan["audio"]["music"] = music
+    apply_direction(plan, recipe.get("sound_plan"))
     if profile is not None:
         plan["project"]["style_profile"] = profile
     if art_reviews:
