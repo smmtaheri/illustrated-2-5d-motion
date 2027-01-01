@@ -42,4 +42,6 @@ listening separately. Keep observations pending when the required playback or
 listening has yet to happen. Use a fresh output directory for each run.
 
 For a weather case, see the [optional weather example](references/weather.md).
+For a shared height scale, drifting cloud layers or a progressive chart overlay,
+use the [section and boundary helpers](references/weather.md#sections-and-boundaries).
 For a complete runnable source example, start at [the demo](examples/README.md).

@@ -7,6 +7,7 @@
 | Section, range or flow | Clipped group, `volume`, event-driven path or [guide arrow](art-direction.md#design-explanatory-arrows) | Visible boundary, source and destination, text clearance |
 | Map, graph or timed sequence | Shapes, exact data, labels and [chart helpers](weather.md#reading-maps-and-comparing-accumulations) | Data, palette, time window and labels agree |
 | Character, setting or product insert | Caller illustration or native shapes | Compare with a role-matched reference in the actual frame |
+| Height bands, repeated cloud forms and chart boundaries | [Section helpers](weather.md#sections-and-boundaries) | Shared scale, stable marks, an explicit direction on each path and the same clock for continuing movement |
 | Weather components | [Optional weather example](weather.md) | Correct material cues and meaningful change for this subject |
 
 See [recipe fields](recipe-format.md#layer-and-asset-vocabulary) and the [demo

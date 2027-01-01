@@ -73,3 +73,47 @@ visible cause, and hold the final levels long enough to compare them.
 The scripted intervals represent two possible patterns of precipitation.
 An accumulation chart alone does not provide the time history inside
 its window.
+
+## Sections and boundaries
+
+Use the optional Canvas module [section_parts.cjs](../engine/scripts/section_parts.cjs)
+in a custom scene. Choose a clock value for a still. Pass elapsed seconds and
+normalized progress from the same clock for moving layers. The example uses
+illustrative coordinates. Supply the verified interval, units, labels, colors
+and geometry for the actual subject.
+
+```js
+const {levelAxis, drawCloudField, frontPath} = require('./engine/scripts/section_parts.cjs');
+const axis = levelAxis({top: 100, bottom: 500, max: 10, ticks: [0, 2, 5, 10]});
+const boundary = frontPath([[40, 590], [240, 560], [490, 620]],
+                           {kind: 'stationary', side: 1, spacing: 50, size: 12});
+
+function plate(ctx, elapsed, palette) {
+  const progress = elapsed / 2;
+  const range = axis.drawBand(ctx, {left: 52, right: 500, low: 2, high: 5,
+    fill: palette.tint, ink: palette.accent, progress});
+  drawCloudField(ctx, {x: 66, y: range.top, width: 414, height: range.bottom-range.top,
+    columns: 6, rows: 3, light: palette.cloud, shadow: palette.shade,
+    seconds: elapsed, speed: 9});
+  boundary.draw(ctx, {colors: palette, progress});
+  return {marks: axis.marks, cursor: range.cursor};
+}
+```
+
+- `levelAxis` maps values through `y(value)`. Use its `marks` for the label
+  positions. `band(low, high, progress)` returns geometry alone. Distinguish
+  a base interval from a full object extent. If the scale changes, compute
+  the object anchors, ticks and highlight from the new axis together.
+- `drawCloudField` clips at the supplied rectangle. Adjust row count, column
+  count and shading to distinguish fields at a common scale. Keep `seed`
+  and elapsed time continuous over a cut. Omit `shadow` for a lighter field.
+  Speed is in scene units per second at full depth and may be negative.
+- `frontPath` accepts `cold`, `warm`, `stationary` or `occluded`. Set the
+  corresponding `cold`, `warm` and `occluded` colors on the palette.
+  Stationary marks alternate sides. Occluded marks alternate shapes on one
+  side. With canvas Y increasing downwards, `side: 1` puts the first mark
+  below a left-to-right segment. Reversing the path also reverses its normal.
+  Mark spacing follows path length. `progress` reveals the fixed path from
+  its first point. For comparisons between observations, keep the same crop
+  and show the recorded line for each time. Label a reveal as a reading aid
+  if viewers could mistake it for physical travel.
